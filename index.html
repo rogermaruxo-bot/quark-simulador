@@ -67,12 +67,10 @@
   .eyebrow { color: var(--wine); font-size: .75rem; font-weight: 600; letter-spacing: .075em; line-height: 1.5; }
   h1 { margin-top: .75rem; font-size: clamp(1.4rem, 8.7cqi, 3.35rem); line-height: 1.08; font-weight: 400; letter-spacing: -.0475em; text-wrap: balance; }
   #simulador { scroll-margin-top: calc(var(--header-top) + var(--header-height) + 1rem); }
-  .simulator { display: grid; grid-template-columns: minmax(16rem, .37fr) minmax(0, .63fr); align-items: start; column-gap: clamp(2.5rem, 5.35vw, 5.85rem); padding-top: clamp(1.4rem, 3.4vw, 3.45rem); }
-  .scenario, .results { min-width: 0; margin-top: clamp(2.25rem, 5vh, 3.3rem); }
+  .simulator { display: grid; grid-template-columns: minmax(16rem, .35fr) minmax(0, .65fr); align-items: start; column-gap: clamp(2.5rem, 5.35vw, 5.85rem); padding-top: clamp(1.4rem, 3.4vw, 3.45rem); }
+  .scenario { min-width: 0; margin-top: clamp(2.25rem, 5vh, 3.3rem); }
   .scenario-column, .projection-column { min-width: 0; }
-  .scenario-column { margin-top: var(--scenario-offset, 0px); }
-  .projection-column { margin-top: var(--projection-offset, 0px); }
-  .projection-notes { margin-top: 1.75rem; max-width: 29rem; }
+  .results { min-width: 0; margin-top: clamp(1.45rem, 3.4vh, 2.4rem); container: results / inline-size; }
   .parameters h2 { font-size: clamp(1.35rem, 1.9vw, 1.75rem); font-weight: 400; letter-spacing: -.03em; line-height: 1.2; margin-bottom: 1.75rem; }
   .fields { display: grid; gap: clamp(1.55rem, 2.6vw, 2rem); }
   .field { min-width: 0; }
@@ -91,11 +89,7 @@
   .presets button:hover { color: var(--wine); border-color: var(--wine); }
   .presets [aria-pressed=true] { color: var(--paper); background: var(--wine); border-color: var(--wine); font-weight: 500; }
   .presets [aria-pressed=true]:hover { color: var(--paper); background: var(--wine-hover); }
-  .product-picker { margin-top: 1.15rem; }
-  .product-picker h3 { margin: 0; font-size: .875rem; font-weight: 500; }
-  .product-picker .presets { margin-top: .55rem; }
-  .projection-notes .notice + .notice { margin-top: .4rem; }
-  .projection-notes a { color: var(--wine); text-underline-offset: .15em; }
+  .product-picker { margin-top: .95rem; }
 
   .result-summary { display: flex; flex-direction: column; justify-content: center; container-type: inline-size; min-width: 0; padding: clamp(1.5rem, 2.55vw, 2.6rem); color: var(--paper); background: linear-gradient(112deg, rgb(70 20 28 / 92%) 0%, rgb(65 21 28 / 92%) 60%, rgb(102 31 42 / 92%) 100%); border-radius: .875rem; }
   .result-content { display: grid; align-items: center; gap: 1.25rem clamp(1.25rem, 4cqi, 2.5rem); }
@@ -112,12 +106,12 @@
     .breakdown { grid-template-columns: minmax(0, 1fr); }
   }
   .projection { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; column-gap: .85rem; }
-  .projection figcaption { font-size: 1.0625rem; font-weight: 400; letter-spacing: -.012em; }
+  .projection figcaption { font-size: clamp(1.0625rem, 2.9cqi, 1.25rem); font-weight: 400; letter-spacing: -.018em; }
   .chart-key { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: .3rem 1rem; color: var(--muted); font-size: .8125rem; }
   .chart-key span { white-space: nowrap; }
   .legend-line { display: inline-block; width: .85rem; margin-right: .4rem; translate: 0 -.2em; border-top: 2px solid var(--wine); }
   .legend-contributed { border-color: #856c65; border-top-style: dashed; }
-  #chart { grid-column: 1 / -1; display: block; width: 100%; height: clamp(12rem, 28vw, 15rem); margin-top: .85rem; }
+  #chart { grid-column: 1 / -1; display: block; width: 100%; height: clamp(13.5rem, 40vw, 19rem); margin-top: clamp(1rem, 2.65cqi, 1.45rem); }
   .projection-data { min-width: 0; margin-top: 1.15rem; }
   .projection-data summary { color: var(--wine); width: fit-content; padding-block: .48rem; font-size: .875rem; font-weight: 600; }
   .table-scroll { margin: .15rem 0 .65rem; max-height: 14rem; overflow: auto; border: 1px solid var(--rule); border-radius: .3rem; }
@@ -127,7 +121,10 @@
   th:last-child, td:last-child { padding-inline-end: 1.1rem; }
   th { position: sticky; top: 0; background: #ece3d9; }
   td { border-top: 1px solid var(--rule); }
-  .notice { font-size: .875rem; color: var(--muted); }
+  .projection-notes { max-width: 52rem; margin-block: .35rem clamp(1.3rem, 2.6vw, 2.35rem); }
+  .notice { font-size: .8125rem; color: var(--muted); }
+  .projection-notes .notice + .notice { margin-top: .35rem; }
+  .projection-notes a { color: var(--wine); text-underline-offset: .15em; }
   .contact { display: flex; align-items: center; justify-content: space-between; gap: 1.2rem 2rem; margin-top: clamp(1.15rem, 2vw, 2rem); padding-block: clamp(1.1rem, 2.15vw, 2rem); border-top: 1px solid var(--rule); }
   .contact h2 { font-size: clamp(1.45rem, 2.5vw, 2.2rem); font-weight: 400; letter-spacing: -.038em; line-height: 1.14; }
   .footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .6rem 1.25rem; padding-block: 1.2rem 1.45rem; border-top: 1px solid var(--rule); color: var(--muted); font-size: .8125rem; }
@@ -173,8 +170,7 @@
   }
   @media (max-width: 44rem) {
     .simulator { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
-    .scenario-column, .projection-column { margin-top: 0; }
-    .scenario, .results { margin-top: 2rem; }
+    .scenario { margin-top: 2rem; }
     .parameters h2 { margin-bottom: 1.4rem; }
     .fields { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1.55rem .95rem; }
     .presets button { padding-inline: .5rem; }
@@ -190,10 +186,12 @@
     .fields { grid-template-columns: repeat(2, minmax(0,1fr)); gap: clamp(1.35rem, 3.1vh, 1.8rem) clamp(1.15rem, 2.55vw, 2.1rem); }
     .result-summary { padding-block: clamp(1.05rem, 2.5vh, 2.15rem); }
     .result-amount:not(.compact) { font-size: clamp(2rem, min(3.95vw, 6.25vh, 7.3cqi), 4.15rem); }
-    #chart { height: clamp(14.2rem, 37vh, 24rem); }
+    #chart { height: clamp(16rem, 43vh, 28rem); }
   }
-  @media (max-width: 38rem) {
-    .projection { grid-template-columns: 1fr; }
+  @container results (max-width: 27rem) {
+    .projection { grid-template-columns: 1fr; row-gap: .45rem; }
+    .chart-key { justify-content: flex-start; }
+    #chart { margin-top: .7rem; }
   }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
@@ -249,24 +247,11 @@
                 <button type="button" data-months="12" aria-pressed="true">1 ano</button>
                 <button type="button" data-months="24" aria-pressed="false" hidden>2 anos</button>
               </div>
-              <div class="product-picker">
-                <h3 id="product-label">Produtos Safra</h3>
-                <div class="presets" role="group" aria-labelledby="product-label">
-                  <button type="button" data-product="cdb" aria-pressed="true">CDB Safra</button>
-                  <button type="button" data-product="fund" aria-pressed="false">Fundo de IA</button>
-                </div>
+              <div class="presets product-picker" role="group" aria-label="Produto da simulação">
+                <button type="button" data-product="cdb" aria-pressed="true">CDB Safra</button>
+                <button type="button" data-product="fund" aria-pressed="false">Fundo de IA</button>
               </div>
             </form>
-            <aside class="projection-notes" aria-label="Premissas da projeção">
-              <div id="cdb-notes">
-                <p class="notice">Aplicação única de R$ 300 mil, com resgate no vencimento. Campanha para novos clientes elegíveis. <a href="https://www.safra.com.br/lp/cdb-novas-contas.htm" target="_blank" rel="noopener noreferrer">Condições do Safra</a>.</p>
-                <p class="notice">Simulação antes de impostos, com CDI constante. <a href="https://www3.bcb.gov.br/sgspub/consultarvalores/consultarValoresSeries.do?method=consultarSeries&amp;series=4389" target="_blank" rel="noopener noreferrer">CDI de 03/12/2026</a>. Confirme a vigência com a Quark.</p>
-              </div>
-              <div id="fund-notes" hidden>
-                <p class="notice">Fundo Safra Inteligência Artificial. Aplicação inicial a partir de R$ 5 mil e movimentação mínima de R$ 1 mil. <a href="https://www.safra.com.br/investimentos/fundos-de-investimentos/safra-inteligencia-artificial.htm" target="_blank" rel="noopener noreferrer">Detalhes do fundo</a>.</p>
-                <p class="notice">Simulação pelos <a href="https://maisretorno.com/fundo/safra-inteligencia-artificial-fif-classe-fic-multi-rl?id=54401649000143%3Afi" target="_blank" rel="noopener noreferrer">retornos mensais históricos</a>, antes de impostos. Retorno passado não garante resultado futuro.</p>
-              </div>
-            </aside>
           </div>
         </div>
         <div class="projection-column">
@@ -311,6 +296,16 @@
       </div>
       <a class="button" href="https://quark-investimentos.rogermaruxo.chatgpt.site/falar-com-um-assessor/" target="_blank" rel="noopener noreferrer">Falar com um assessor</a>
     </section>
+    <aside class="projection-notes" aria-label="Premissas da projeção">
+      <div id="cdb-notes">
+        <p class="notice">Aplicação única de R$ 300 mil, com resgate no vencimento. Campanha para novos clientes elegíveis. <a href="https://www.safra.com.br/lp/cdb-novas-contas.htm" target="_blank" rel="noopener noreferrer">Condições do Safra</a>.</p>
+        <p class="notice">Simulação antes de impostos, com CDI constante. <a href="https://www3.bcb.gov.br/sgspub/consultarvalores/consultarValoresSeries.do?method=consultarSeries&amp;series=4389" target="_blank" rel="noopener noreferrer">CDI de 03/12/2026</a>. Confirme a vigência com a Quark.</p>
+      </div>
+      <div id="fund-notes" hidden>
+        <p class="notice">Fundo Safra Inteligência Artificial. Aplicação inicial a partir de R$ 5 mil e movimentação mínima de R$ 1 mil. <a href="https://www.safra.com.br/investimentos/fundos-de-investimentos/safra-inteligencia-artificial.htm" target="_blank" rel="noopener noreferrer">Detalhes do fundo</a>.</p>
+        <p class="notice">Simulação pelos <a href="https://maisretorno.com/fundo/safra-inteligencia-artificial-fif-classe-fic-multi-rl?id=54401649000143%3Afi" target="_blank" rel="noopener noreferrer">retornos mensais históricos</a>, antes de impostos. Retorno passado não garante resultado futuro.</p>
+      </div>
+    </aside>
   </main>
   <footer class="footer wrap">
     <p>Quark Investimentos AI Ltda. · Assessoria credenciada à Safra Corretora de Valores e Câmbio Ltda.</p>
@@ -628,27 +623,9 @@
       if (button.dataset.product !== selectedProduct) selectProduct(button.dataset.product);
     });
   }
-  const simulator = document.querySelector('.simulator');
-  const scenarioColumn = simulator.querySelector('.scenario-column');
-  const projectionColumn = simulator.querySelector('.projection-column');
-  const annualSummary = projectionColumn.querySelector('.projection-data summary');
-
-  function centerColumns() {
-    const scenarioHeight = scenarioColumn.getBoundingClientRect().height;
-    // Measure through the summary so opening the table does not shift either column.
-    const projectionHeight = annualSummary.getBoundingClientRect().bottom - projectionColumn.getBoundingClientRect().top;
-    const offset = (scenarioHeight - projectionHeight) / 2;
-    simulator.style.setProperty('--scenario-offset', Math.max(0, -offset) + 'px');
-    simulator.style.setProperty('--projection-offset', Math.max(0, offset) + 'px');
-  }
-
   new ResizeObserver(drawChart).observe(chart);
   document.fonts.ready.then(drawChart);
   selectProduct(selectedProduct);
-  centerColumns();
-  const columnObserver = new ResizeObserver(centerColumns);
-  columnObserver.observe(scenarioColumn);
-  columnObserver.observe(projectionColumn);
   </script>
 </body>
 </html>
