@@ -68,8 +68,11 @@
   h1 { margin-top: .72rem; font-size: clamp(2.68rem, 4.24vw, 4.65rem); line-height: 1.08; font-weight: 400; letter-spacing: -.0475em; }
   .hero-copy { margin-top: .3rem; max-width: 24rem; padding-top: .85rem; border-top: 1px solid var(--rule); color: var(--muted); font-size: clamp(1rem, 1.39vw, 1.25rem); line-height: 1.45; }
   #simulador { scroll-margin-top: calc(var(--header-top) + var(--header-height) + 1rem); }
-  .simulator { display: grid; grid-template-columns: minmax(16rem, .68fr) minmax(0, 1.32fr); align-items: stretch; gap: clamp(2rem, 4.4vw, 4.75rem); padding-top: clamp(1.85rem, 3.15vw, 3.45rem); }
-  .parameters, .results { min-width: 0; }
+  .simulator { display: grid; grid-template-columns: minmax(16rem, .68fr) minmax(0, 1.32fr); grid-template-areas: "parameters results" "notes results"; grid-template-rows: max-content 1fr; align-items: start; gap: 1.4rem clamp(2rem, 4.4vw, 4.75rem); padding-top: clamp(1.85rem, 3.15vw, 3.45rem); }
+  .parameters, .results, .projection-notes { min-width: 0; }
+  .parameters { grid-area: parameters; }
+  .results { grid-area: results; }
+  .projection-notes { grid-area: notes; max-width: 29rem; }
   .parameters h2 { font-size: clamp(1.35rem, 1.9vw, 1.75rem); font-weight: 400; letter-spacing: -.03em; line-height: 1.2; margin-bottom: 1.75rem; }
   .fields { display: grid; gap: clamp(1.3rem, 2.15vw, 1.95rem); }
   .field { min-width: 0; }
@@ -122,7 +125,6 @@
   th { position: sticky; top: 0; background: #ece3d9; }
   td { border-top: 1px solid var(--rule); }
   .notice, .method { font-size: .875rem; color: var(--muted); }
-  .notice { margin-top: 1.1rem; }
   .method p { max-width: 46rem; padding-top: .15rem; }
   .contact { display: flex; align-items: center; justify-content: space-between; gap: 1.2rem 2rem; margin-top: clamp(2rem, 5vw, 3.75rem); padding-block: clamp(1.5rem, 3vw, 2.75rem); border-top: 1px solid var(--rule); }
   .contact h2 { font-size: clamp(1.45rem, 2.5vw, 2.2rem); font-weight: 400; letter-spacing: -.038em; line-height: 1.14; }
@@ -171,7 +173,7 @@
   }
   @media (max-width: 44rem) {
     .hero { padding-top: 2.3rem; }
-    .simulator { grid-template-columns: 1fr; gap: 1.85rem; }
+    .simulator { grid-template-columns: 1fr; grid-template-areas: "parameters" "results" "notes"; grid-template-rows: auto; gap: 1.85rem; }
     .parameters h2 { margin-bottom: 1.15rem; }
     .fields { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1.3rem .9rem; }
     .presets button { padding-inline: .5rem; }
@@ -193,6 +195,11 @@
     .breakdown { margin-top: clamp(1rem, 2.3vh, 1.45rem); }
     .projection { margin-top: clamp(1.25rem, 2.8vh, 2rem); }
     #chart { height: clamp(8.65rem, 20vh, 13.85rem); }
+  }
+  @media (min-width: 70rem) {
+    .result-overview { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); align-items: center; gap: clamp(1.15rem, 2.95vw, 3.1rem); }
+    .breakdown { grid-template-columns: 1fr; gap: clamp(.7rem, 1.65vh, 1.05rem); margin-top: 0; padding-inline: 0; }
+    #chart { height: clamp(11.5rem, 28vh, 16.875rem); }
   }
   @media (max-width: 38rem) {
     .projection { grid-template-columns: 1fr; }
@@ -266,15 +273,17 @@
           </div>
         </form>
         <div class="results" aria-labelledby="result-heading">
-          <div class="result-summary">
-            <h2 class="eyebrow results-title" id="result-heading">SALDO BRUTO PROJETADO</h2>
-            <p class="result-amount" id="balance">–</p>
-            <p class="result-horizon" id="horizon">ao fim de 10 anos</p>
+          <div class="result-overview">
+            <div class="result-summary">
+              <h2 class="eyebrow results-title" id="result-heading">SALDO BRUTO PROJETADO</h2>
+              <p class="result-amount" id="balance">–</p>
+              <p class="result-horizon" id="horizon">ao fim de 10 anos</p>
+            </div>
+            <dl class="breakdown">
+              <div><dt>Total aportado</dt><dd id="invested">–</dd></div>
+              <div><dt id="gain-label">Rendimento estimado</dt><dd id="earnings">–</dd></div>
+            </dl>
           </div>
-          <dl class="breakdown">
-            <div><dt>Total aportado</dt><dd id="invested">–</dd></div>
-            <div><dt id="gain-label">Rendimento estimado</dt><dd id="earnings">–</dd></div>
-          </dl>
           <figure class="projection" aria-labelledby="chart-title">
             <figcaption id="chart-title">Evolução do patrimônio</figcaption>
             <div class="chart-key" aria-hidden="true"><span><i class="legend-line"></i>Saldo projetado</span><span><i class="legend-line legend-contributed"></i>Total aportado</span></div>
@@ -293,12 +302,14 @@
           <p id="result-status" class="sr-only" role="status"></p>
           <noscript><p>Ative o JavaScript para usar o simulador.</p></noscript>
         </div>
+        <aside class="projection-notes" aria-label="Premissas da projeção">
+          <p class="notice">Projeção ilustrativa, sem impostos, custos ou inflação.</p>
+          <details class="method">
+            <summary>Como calculamos</summary>
+            <p>Aplicamos juros compostos com uma taxa anual constante, convertida para mensal. Os aportes entram no fim de cada mês. A projeção não garante retorno futuro.</p>
+          </details>
+        </aside>
       </div>
-      <p class="notice">Projeção ilustrativa, sem impostos, custos ou inflação.</p>
-      <details class="method">
-        <summary>Como calculamos</summary>
-        <p>Aplicamos juros compostos com uma taxa anual constante, convertida para mensal. Os aportes entram no fim de cada mês. A projeção não garante retorno futuro.</p>
-      </details>
     </section>
     <section class="contact" aria-labelledby="assessoria">
       <div>
