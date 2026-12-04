@@ -67,7 +67,7 @@
   .eyebrow { color: var(--wine); font-size: .75rem; font-weight: 600; letter-spacing: .075em; line-height: 1.5; }
   h1 { margin-top: .85rem; font-size: clamp(2.4rem, 4.45vw, 4.65rem); line-height: 1.08; font-weight: 400; letter-spacing: -.0475em; text-wrap: balance; }
   #simulador { scroll-margin-top: calc(var(--header-top) + var(--header-height) + 1rem); }
-  .simulator { display: grid; grid-template-columns: minmax(16rem, .37fr) minmax(0, .63fr); grid-template-areas: "hero summary" "parameters results" "method annual"; align-items: start; column-gap: clamp(2.25rem, 4.45vw, 4.85rem); padding-top: clamp(1.4rem, 3.4vw, 3.45rem); }
+  .simulator { display: grid; grid-template-columns: minmax(16rem, .37fr) minmax(0, .63fr); grid-template-areas: "hero summary" "parameters results" "method annual"; align-items: start; column-gap: clamp(2.5rem, 5.35vw, 5.85rem); padding-top: clamp(1.4rem, 3.4vw, 3.45rem); }
   .scenario, .results { min-width: 0; margin-top: clamp(2.25rem, 5vh, 3.3rem); }
   .scenario { grid-area: parameters; }
   .results { grid-area: results; }
@@ -100,7 +100,7 @@
   .presets [aria-pressed=true] { color: var(--paper); background: var(--wine); border-color: var(--wine); font-weight: 500; }
   .presets [aria-pressed=true]:hover { color: var(--paper); background: var(--wine-hover); }
 
-  .result-summary { grid-area: summary; align-self: stretch; display: flex; flex-direction: column; justify-content: center; min-width: 0; padding: clamp(1.5rem, 2.55vw, 2.6rem); color: var(--paper); background: linear-gradient(112deg, #46141c 0%, #41151c 60%, #611e28 100%); border-radius: .5rem; }
+  .result-summary { grid-area: summary; align-self: stretch; display: flex; flex-direction: column; justify-content: center; min-width: 0; padding: clamp(1.5rem, 2.55vw, 2.6rem); color: var(--paper); background: linear-gradient(112deg, #46141c 0%, #41151c 60%, #661f2a 100%); border-radius: .875rem; }
   .results-title { color: var(--paper); }
   .result-amount { margin-top: .43rem; font-size: clamp(2.05rem, 3.95vw, 4.15rem); line-height: 1.08; font-weight: 400; letter-spacing: -.0475em; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
   .result-amount.compact { font-size: clamp(1.65rem, 3.05vw, 3.25rem); }
@@ -123,6 +123,7 @@
   table { width: 100%; border-collapse: collapse; color: var(--ink); background: var(--paper); font-size: .875rem; font-variant-numeric: tabular-nums; }
   th, td { padding: .44rem .55rem; text-align: right; white-space: nowrap; }
   th:first-child, td:first-child { text-align: left; }
+  th:last-child, td:last-child { padding-inline-end: 1.1rem; }
   th { position: sticky; top: 0; background: #ece3d9; }
   td { border-top: 1px solid var(--rule); }
   .notice, .method { font-size: .875rem; color: var(--muted); }
@@ -227,7 +228,7 @@
             <div class="fields">
               <div class="field">
                 <label for="initial">Valor inicial</label>
-                <div class="field-box"><span aria-hidden="true">R$</span><input id="initial" name="initial" inputmode="decimal" value="100.000" maxlength="19" required aria-describedby="initial-error"></div>
+                <div class="field-box"><span aria-hidden="true">R$</span><input id="initial" name="initial" inputmode="decimal" value="300.000" maxlength="19" required aria-describedby="initial-error"></div>
                 <small id="initial-error" class="field-error" hidden>Informe um valor de R$ 0 a R$ 100 milhões.</small>
               </div>
               <div class="field">
@@ -313,7 +314,7 @@
   <footer class="footer wrap">
     <p>Quark Investimentos AI Ltda. · Assessoria credenciada à Safra Corretora de Valores e Câmbio Ltda.</p>
     <nav aria-label="Links institucionais">
-      <a href="https://quarkinvestimentos.com.br/politica-de-privacidade/">Privacidade</a>
+      <a href="https://quark-investimentos.rogermaruxo.chatgpt.site/privacidade/">Privacidade</a>
       <a href="https://www.safra.com.br/safra-invest/escritorios-credenciados.htm">Credenciamento</a>
     </nav>
   </footer>
