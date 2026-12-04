@@ -63,12 +63,11 @@
   .button { display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; padding: .5rem 1.5rem; border-radius: 1.5rem; color: var(--paper); background: var(--wine); font-size: .875rem; font-weight: 500; text-decoration: none; white-space: nowrap; transition: background .16s ease; }
   .button:hover { background: var(--wine-hover); }
 
-  .hero { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr); gap: 1.1rem clamp(2rem, 4vw, 4rem); align-items: start; padding-block: clamp(2.55rem, 4.85vw, 5.2rem) clamp(2rem, 3.65vw, 3.75rem); }
+  .hero { grid-area: hero; min-width: 0; align-self: center; }
   .eyebrow { color: var(--wine); font-size: .75rem; font-weight: 600; letter-spacing: .075em; line-height: 1.5; }
   h1 { margin-top: .72rem; font-size: clamp(2.68rem, 4.24vw, 4.65rem); line-height: 1.08; font-weight: 400; letter-spacing: -.0475em; }
-  .hero-copy { margin-top: .3rem; max-width: 24rem; padding-top: .85rem; border-top: 1px solid var(--rule); color: var(--muted); font-size: clamp(1rem, 1.39vw, 1.25rem); line-height: 1.45; }
   #simulador { scroll-margin-top: calc(var(--header-top) + var(--header-height) + 1rem); }
-  .simulator { display: grid; grid-template-columns: minmax(16rem, .68fr) minmax(0, 1.32fr); grid-template-areas: "parameters results" "notes results"; grid-template-rows: max-content 1fr; align-items: start; gap: 1.4rem clamp(2rem, 4.4vw, 4.75rem); padding-top: clamp(1.85rem, 3.15vw, 3.45rem); }
+  .simulator { display: grid; grid-template-columns: minmax(16rem, .69fr) minmax(0,.31fr) minmax(0,1fr); grid-template-areas: "hero hero summary" "parameters results results" "notes results results"; grid-template-rows: auto max-content 1fr; align-items: start; gap: 1.4rem clamp(2rem, 4.4vw, 4.75rem); padding-top: clamp(1.4rem, 3.4vw, 3.45rem); }
   .parameters, .results, .projection-notes { min-width: 0; }
   .parameters { grid-area: parameters; }
   .results { grid-area: results; }
@@ -101,12 +100,12 @@
   .presets [aria-pressed=true] { color: var(--paper); background: var(--wine); border-color: var(--wine); font-weight: 500; }
   .presets [aria-pressed=true]:hover { color: var(--paper); background: var(--wine-hover); }
 
-  .result-summary { padding: clamp(1.5rem, 2.55vw, 2.6rem); color: var(--paper); background: linear-gradient(112deg, #46141c 0%, #41151c 60%, #611e28 100%); border-radius: .5rem; }
+  .result-summary { grid-area: summary; align-self: stretch; display: flex; flex-direction: column; justify-content: center; min-width: 0; padding: clamp(1.5rem, 2.55vw, 2.6rem); color: var(--paper); background: linear-gradient(112deg, #46141c 0%, #41151c 60%, #611e28 100%); border-radius: .5rem; }
   .results-title { color: var(--paper); }
   .result-amount { margin-top: .43rem; font-size: clamp(2.05rem, 3.95vw, 4.15rem); line-height: 1.08; font-weight: 400; letter-spacing: -.0475em; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
   .result-amount.compact { font-size: clamp(1.65rem, 3.05vw, 3.25rem); }
   .result-horizon { margin-top: .28rem; color: #ead9d4; font-size: .875rem; }
-  .breakdown { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .75rem 1.5rem; margin-top: clamp(1.15rem, 2.15vw, 1.75rem); padding-inline: clamp(.15rem, 1.5vw, 1.3rem); }
+  .breakdown { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .75rem 1.5rem; }
   .breakdown dt { color: var(--muted); font-size: .8125rem; }
   .breakdown dd { font-size: clamp(1rem, 1.65vw, 1.45rem); font-weight: 400; line-height: 1.35; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
   .projection { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; column-gap: .85rem; margin-top: clamp(1.7rem, 3.1vw, 2.8rem); }
@@ -115,8 +114,9 @@
   .chart-key span { white-space: nowrap; }
   .legend-line { display: inline-block; width: .85rem; margin-right: .4rem; translate: 0 -.2em; border-top: 2px solid var(--wine); }
   .legend-contributed { border-color: #856c65; border-top-style: dashed; }
-  #chart { grid-column: 1 / -1; display: block; width: 100%; height: clamp(10.85rem, 17vw, 13.5rem); }
-  .projection-data { grid-column: 1 / -1; margin-top: 1.12rem; }
+  #chart { grid-column: 1 / -1; display: block; width: 100%; height: clamp(12rem, 28vw, 15rem); }
+  .projection-actions { grid-column: 1 / -1; display: flex; align-items: flex-start; flex-wrap: wrap; gap: .25rem clamp(1.05rem, 3vw, 2rem); margin-top: 1.12rem; }
+  .projection-actions details[open] { flex-basis: 100%; min-width: 0; }
   .projection-data summary, .method summary { color: var(--wine); width: fit-content; padding-block: .48rem; font-size: .875rem; font-weight: 600; }
   .table-scroll { margin: .15rem 0 .65rem; max-height: 14rem; overflow: auto; border: 1px solid var(--rule); border-radius: .3rem; }
   table { width: 100%; border-collapse: collapse; color: var(--ink); background: var(--paper); font-size: .875rem; font-variant-numeric: tabular-nums; }
@@ -126,7 +126,7 @@
   td { border-top: 1px solid var(--rule); }
   .notice, .method { font-size: .875rem; color: var(--muted); }
   .method p { max-width: 46rem; padding-top: .15rem; }
-  .contact { display: flex; align-items: center; justify-content: space-between; gap: 1.2rem 2rem; margin-top: clamp(2rem, 5vw, 3.75rem); padding-block: clamp(1.5rem, 3vw, 2.75rem); border-top: 1px solid var(--rule); }
+  .contact { display: flex; align-items: center; justify-content: space-between; gap: 1.2rem 2rem; margin-top: clamp(1.35rem, 2.6vw, 2.5rem); padding-block: clamp(1.1rem, 2.15vw, 2rem); border-top: 1px solid var(--rule); }
   .contact h2 { font-size: clamp(1.45rem, 2.5vw, 2.2rem); font-weight: 400; letter-spacing: -.038em; line-height: 1.14; }
   .footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .6rem 1.25rem; padding-block: 1.2rem 1.45rem; border-top: 1px solid var(--rule); color: var(--muted); font-size: .8125rem; }
   .footer nav { display: flex; flex-wrap: wrap; gap: .45rem 1.2rem; }
@@ -167,13 +167,11 @@
     .brand img { width: calc(var(--header-logo) * 138 / 108); max-width: none; margin-inline-start: calc(var(--header-logo) * -14.644 / 108); }
   }
   @media (max-width: 52rem) {
-    .hero { grid-template-columns: 1fr; gap: .85rem; }
+    .simulator { grid-template-columns: minmax(13rem, .85fr) minmax(0,1.15fr); grid-template-areas: "hero summary" "parameters results" "notes results"; }
     .wide-break { display: none; }
-    .hero-copy { max-width: 30rem; margin-top: 0; padding-top: 0; border-top: 0; }
   }
   @media (max-width: 44rem) {
-    .hero { padding-top: 2.3rem; }
-    .simulator { grid-template-columns: 1fr; grid-template-areas: "parameters" "results" "notes"; grid-template-rows: auto; gap: 1.85rem; }
+    .simulator { grid-template-columns: 1fr; grid-template-areas: "hero" "parameters" "summary" "results" "notes"; grid-template-rows: auto; gap: 1.85rem; }
     .parameters h2 { margin-bottom: 1.15rem; }
     .fields { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1.3rem .9rem; }
     .presets button { padding-inline: .5rem; }
@@ -185,21 +183,14 @@
     .result-summary { padding-inline: 1.1rem; }
   }
   @media (min-width: 52.0625rem) {
-    .hero { padding-block: clamp(1.25rem, 3.1vh, 3.9rem) clamp(.7rem, 2vh, 2.7rem); }
     h1 { font-size: clamp(2.55rem, min(4.24vw, 6.6vh), 4.65rem); }
-    .simulator { padding-top: clamp(1.1rem, 2.45vh, 2.6rem); }
+    .simulator { padding-top: clamp(1.35rem, 3.35vh, 2.9rem); }
     .parameters h2 { margin-bottom: clamp(1rem, 2.4vh, 1.55rem); }
     .fields { grid-template-columns: repeat(2, minmax(0,1fr)); gap: clamp(.9rem, 2.2vh, 1.35rem) clamp(1rem, 2.3vw, 1.85rem); }
     .result-summary { padding-block: clamp(1.05rem, 2.5vh, 2.15rem); }
     .result-amount:not(.compact) { font-size: clamp(2rem, min(3.95vw, 6.25vh), 4.15rem); }
-    .breakdown { margin-top: clamp(1rem, 2.3vh, 1.45rem); }
     .projection { margin-top: clamp(1.25rem, 2.8vh, 2rem); }
-    #chart { height: clamp(8.65rem, 20vh, 13.85rem); }
-  }
-  @media (min-width: 70rem) {
-    .result-overview { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); align-items: center; gap: clamp(1.15rem, 2.95vw, 3.1rem); }
-    .breakdown { grid-template-columns: 1fr; gap: clamp(.7rem, 1.65vh, 1.05rem); margin-top: 0; padding-inline: 0; }
-    #chart { height: clamp(11.5rem, 28vh, 16.875rem); }
+    #chart { height: clamp(14.2rem, 39vh, 24rem); }
   }
   @media (max-width: 38rem) {
     .projection { grid-template-columns: 1fr; }
@@ -220,15 +211,14 @@
     </nav>
   </header>
   <main class="wrap">
-    <section class="hero" aria-labelledby="titulo">
-      <div>
-        <p class="eyebrow">SIMULADOR DE INVESTIMENTOS</p>
-        <h1 id="titulo">Até onde seu patrimônio<br class="wide-break"> pode chegar?</h1>
-      </div>
-      <p class="hero-copy">Veja como seus aportes podem evoluir com o tempo.</p>
-    </section>
     <section id="simulador" aria-label="Simulador de investimentos">
       <div class="simulator">
+        <section class="hero" aria-labelledby="titulo">
+          <div>
+            <p class="eyebrow">SIMULADOR DE INVESTIMENTOS</p>
+            <h1 id="titulo">Até onde seu patrimônio<br class="wide-break"> pode chegar?</h1>
+          </div>
+        </section>
         <form id="parameters" class="parameters" autocomplete="off" aria-labelledby="parametros">
           <h2 id="parametros">Seu cenário</h2>
           <div class="fields">
@@ -272,31 +262,35 @@
             <button type="button" data-years="20" aria-pressed="false">20 anos</button>
           </div>
         </form>
-        <div class="results" aria-labelledby="result-heading">
-          <div class="result-overview">
-            <div class="result-summary">
-              <h2 class="eyebrow results-title" id="result-heading">SALDO BRUTO PROJETADO</h2>
-              <p class="result-amount" id="balance">–</p>
-              <p class="result-horizon" id="horizon">ao fim de 10 anos</p>
-            </div>
-            <dl class="breakdown">
-              <div><dt>Total aportado</dt><dd id="invested">–</dd></div>
-              <div><dt id="gain-label">Rendimento estimado</dt><dd id="earnings">–</dd></div>
-            </dl>
-          </div>
+        <div class="result-summary" role="region" aria-labelledby="result-heading">
+          <h2 class="eyebrow results-title" id="result-heading">SALDO BRUTO PROJETADO</h2>
+          <p class="result-amount" id="balance">–</p>
+          <p class="result-horizon" id="horizon">ao fim de 10 anos</p>
+        </div>
+        <div class="results" role="region" aria-label="Detalhes da projeção">
+          <dl class="breakdown">
+            <div><dt>Total aportado</dt><dd id="invested">–</dd></div>
+            <div><dt id="gain-label">Rendimento estimado</dt><dd id="earnings">–</dd></div>
+          </dl>
           <figure class="projection" aria-labelledby="chart-title">
             <figcaption id="chart-title">Evolução do patrimônio</figcaption>
             <div class="chart-key" aria-hidden="true"><span><i class="legend-line"></i>Saldo projetado</span><span><i class="legend-line legend-contributed"></i>Total aportado</span></div>
             <canvas id="chart" role="img" aria-label="Gráfico da evolução do saldo projetado e do total aportado"></canvas>
-            <details class="projection-data">
-              <summary>Ver valores por ano</summary>
-              <div class="table-scroll" tabindex="0" aria-label="Valores da projeção por ano">
-                <table aria-label="Evolução anual do investimento">
-                  <thead><tr><th scope="col">Ano</th><th scope="col">Aportado</th><th scope="col">Saldo projetado</th></tr></thead>
-                  <tbody id="annual-results"></tbody>
-                </table>
-              </div>
-            </details>
+            <div class="projection-actions">
+              <details class="projection-data">
+                <summary>Ver valores por ano</summary>
+                <div class="table-scroll" tabindex="0" aria-label="Valores da projeção por ano">
+                  <table aria-label="Evolução anual do investimento">
+                    <thead><tr><th scope="col">Ano</th><th scope="col">Aportado</th><th scope="col">Saldo projetado</th></tr></thead>
+                    <tbody id="annual-results"></tbody>
+                  </table>
+                </div>
+              </details>
+              <details class="method">
+                <summary>Como calculamos</summary>
+                <p>Aplicamos juros compostos com uma taxa anual constante, convertida para mensal. Os aportes entram no fim de cada mês. A projeção não garante retorno futuro.</p>
+              </details>
+            </div>
           </figure>
           <p id="input-status" class="field-error" hidden>Os resultados exibem o último cenário válido. Revise os campos destacados.</p>
           <p id="result-status" class="sr-only" role="status"></p>
@@ -304,10 +298,6 @@
         </div>
         <aside class="projection-notes" aria-label="Premissas da projeção">
           <p class="notice">Projeção ilustrativa, sem impostos, custos ou inflação.</p>
-          <details class="method">
-            <summary>Como calculamos</summary>
-            <p>Aplicamos juros compostos com uma taxa anual constante, convertida para mensal. Os aportes entram no fim de cada mês. A projeção não garante retorno futuro.</p>
-          </details>
         </aside>
       </div>
     </section>
