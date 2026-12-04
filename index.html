@@ -63,14 +63,15 @@
   .button { display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; padding: .5rem 1.5rem; border-radius: 1.5rem; color: var(--paper); background: var(--wine); font-size: .875rem; font-weight: 500; text-decoration: none; white-space: nowrap; transition: background .16s ease; }
   .button:hover { background: var(--wine-hover); }
 
-  .hero { grid-area: hero; min-width: 0; align-self: center; container-type: inline-size; }
+  .hero { min-width: 0; container-type: inline-size; }
   .eyebrow { color: var(--wine); font-size: .75rem; font-weight: 600; letter-spacing: .075em; line-height: 1.5; }
   h1 { margin-top: .75rem; font-size: clamp(1.4rem, 8.7cqi, 3.35rem); line-height: 1.08; font-weight: 400; letter-spacing: -.0475em; text-wrap: balance; }
   #simulador { scroll-margin-top: calc(var(--header-top) + var(--header-height) + 1rem); }
-  .simulator { display: grid; grid-template-columns: minmax(16rem, .37fr) minmax(0, .63fr); grid-template-areas: "hero summary" "parameters results"; align-items: start; column-gap: clamp(2.5rem, 5.35vw, 5.85rem); padding-top: clamp(1.4rem, 3.4vw, 3.45rem); }
+  .simulator { display: grid; grid-template-columns: minmax(16rem, .37fr) minmax(0, .63fr); align-items: start; column-gap: clamp(2.5rem, 5.35vw, 5.85rem); padding-top: clamp(1.4rem, 3.4vw, 3.45rem); }
   .scenario, .results { min-width: 0; margin-top: clamp(2.25rem, 5vh, 3.3rem); }
-  .scenario { grid-area: parameters; }
-  .results { grid-area: results; }
+  .scenario-column, .projection-column { min-width: 0; }
+  .scenario-column { margin-top: var(--scenario-offset, 0px); }
+  .projection-column { margin-top: var(--projection-offset, 0px); }
   .projection-notes { margin-top: 1.75rem; max-width: 29rem; }
   .parameters h2 { font-size: clamp(1.35rem, 1.9vw, 1.75rem); font-weight: 400; letter-spacing: -.03em; line-height: 1.2; margin-bottom: 1.75rem; }
   .fields { display: grid; gap: clamp(1.55rem, 2.6vw, 2rem); }
@@ -100,7 +101,7 @@
   .presets [aria-pressed=true] { color: var(--paper); background: var(--wine); border-color: var(--wine); font-weight: 500; }
   .presets [aria-pressed=true]:hover { color: var(--paper); background: var(--wine-hover); }
 
-  .result-summary { grid-area: summary; align-self: stretch; display: flex; flex-direction: column; justify-content: center; container-type: inline-size; min-width: 0; padding: clamp(1.5rem, 2.55vw, 2.6rem); color: var(--paper); background: linear-gradient(112deg, rgb(70 20 28 / 92%) 0%, rgb(65 21 28 / 92%) 60%, rgb(102 31 42 / 92%) 100%); border-radius: .875rem; }
+  .result-summary { display: flex; flex-direction: column; justify-content: center; container-type: inline-size; min-width: 0; padding: clamp(1.5rem, 2.55vw, 2.6rem); color: var(--paper); background: linear-gradient(112deg, rgb(70 20 28 / 92%) 0%, rgb(65 21 28 / 92%) 60%, rgb(102 31 42 / 92%) 100%); border-radius: .875rem; }
   .result-content { display: grid; align-items: center; gap: 1.25rem clamp(1.25rem, 4cqi, 2.5rem); }
   .result-balance { min-width: 0; }
   .results-title { color: var(--paper); }
@@ -175,8 +176,9 @@
     .simulator { grid-template-columns: minmax(13rem, .85fr) minmax(0, 1.15fr); }
   }
   @media (max-width: 44rem) {
-    .simulator { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "hero hero" "parameters parameters" "summary summary" "results results"; gap: 2rem .8rem; }
-    .scenario, .results { margin-top: 0; }
+    .simulator { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+    .scenario-column, .projection-column { margin-top: 0; }
+    .scenario, .results { margin-top: 2rem; }
     .parameters h2 { margin-bottom: 1.4rem; }
     .fields { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1.55rem .95rem; }
     .presets button { padding-inline: .5rem; }
@@ -215,91 +217,95 @@
   <main class="wrap">
     <section id="simulador" aria-label="Simulador de investimentos">
       <div class="simulator">
-        <section class="hero" aria-labelledby="titulo">
-          <div>
-            <p class="eyebrow">SIMULADOR DE INVESTIMENTOS</p>
-            <h1 id="titulo">Até onde seu patrimônio<br> pode chegar?</h1>
-          </div>
-        </section>
-        <div class="scenario">
-          <form id="parameters" class="parameters" autocomplete="off" aria-labelledby="parametros">
-            <h2 id="parametros">Seu cenário</h2>
-            <div class="fields">
-              <div class="field">
-                <label for="initial">Valor inicial</label>
-                <div class="field-box"><span aria-hidden="true">R$</span><input id="initial" name="initial" inputmode="decimal" value="300.000" maxlength="19" required aria-describedby="initial-error"></div>
-                <small id="initial-error" class="field-error" hidden>Informe um valor de R$ 0 a R$ 100 milhões.</small>
-              </div>
-              <div class="field">
-                <label for="contribution">Aporte mensal</label>
-                <div class="field-box"><span aria-hidden="true">R$</span><input id="contribution" name="contribution" inputmode="decimal" value="2.000" maxlength="19" required aria-describedby="contribution-error"></div>
-                <small id="contribution-error" class="field-error" hidden>Informe um valor de R$ 0 a R$ 10 milhões.</small>
-              </div>
-              <div class="field">
-                <label for="term">Prazo</label>
-                <div class="field-box">
-                  <input id="term" name="term" type="number" inputmode="numeric" min="1" max="40" step="1" value="10" required aria-describedby="term-error"><span aria-hidden="true">anos</span>
-                  <div class="field-stepper" role="group" aria-label="Ajustar prazo">
-                    <button type="button" data-step-field="term" data-increment="1" aria-label="Aumentar prazo" aria-controls="term"></button>
-                    <button type="button" data-step-field="term" data-increment="-1" aria-label="Diminuir prazo" aria-controls="term"></button>
-                  </div>
+        <div class="scenario-column">
+          <section class="hero" aria-labelledby="titulo">
+            <div>
+              <p class="eyebrow">SIMULADOR DE INVESTIMENTOS</p>
+              <h1 id="titulo">Até onde seu patrimônio<br> pode chegar?</h1>
+            </div>
+          </section>
+          <div class="scenario">
+            <form id="parameters" class="parameters" autocomplete="off" aria-labelledby="parametros">
+              <h2 id="parametros">Seu cenário</h2>
+              <div class="fields">
+                <div class="field">
+                  <label for="initial">Valor inicial</label>
+                  <div class="field-box"><span aria-hidden="true">R$</span><input id="initial" name="initial" inputmode="decimal" value="300.000" maxlength="19" required aria-describedby="initial-error"></div>
+                  <small id="initial-error" class="field-error" hidden>Informe um valor de R$ 0 a R$ 100 milhões.</small>
                 </div>
-                <small id="term-error" class="field-error" hidden>Informe um número inteiro de 1 a 40 anos.</small>
-              </div>
-              <div class="field">
-                <label for="rate">Taxa anual estimada</label>
-                <div class="field-box">
-                  <input id="rate" name="rate" inputmode="decimal" role="spinbutton" aria-valuemin="-50" aria-valuemax="30" aria-valuenow="10" value="10" maxlength="8" required aria-describedby="rate-hint rate-error"><span aria-hidden="true">% a.a.</span>
-                  <div class="field-stepper" role="group" aria-label="Ajustar taxa anual">
-                    <button type="button" data-step-field="rate" data-increment="1" aria-label="Aumentar taxa anual" aria-controls="rate"></button>
-                    <button type="button" data-step-field="rate" data-increment="-1" aria-label="Diminuir taxa anual" aria-controls="rate"></button>
-                  </div>
+                <div class="field">
+                  <label for="contribution">Aporte mensal</label>
+                  <div class="field-box"><span aria-hidden="true">R$</span><input id="contribution" name="contribution" inputmode="decimal" value="2.000" maxlength="19" required aria-describedby="contribution-error"></div>
+                  <small id="contribution-error" class="field-error" hidden>Informe um valor de R$ 0 a R$ 10 milhões.</small>
                 </div>
-                <small id="rate-hint" class="field-hint">Taxa hipotética.</small>
-                <small id="rate-error" class="field-error" hidden>Informe uma taxa de −50% a 30% ao ano.</small>
+                <div class="field">
+                  <label for="term">Prazo</label>
+                  <div class="field-box">
+                    <input id="term" name="term" type="number" inputmode="numeric" min="1" max="40" step="1" value="10" required aria-describedby="term-error"><span aria-hidden="true">anos</span>
+                    <div class="field-stepper" role="group" aria-label="Ajustar prazo">
+                      <button type="button" data-step-field="term" data-increment="1" aria-label="Aumentar prazo" aria-controls="term"></button>
+                      <button type="button" data-step-field="term" data-increment="-1" aria-label="Diminuir prazo" aria-controls="term"></button>
+                    </div>
+                  </div>
+                  <small id="term-error" class="field-error" hidden>Informe um número inteiro de 1 a 40 anos.</small>
+                </div>
+                <div class="field">
+                  <label for="rate">Taxa anual estimada</label>
+                  <div class="field-box">
+                    <input id="rate" name="rate" inputmode="decimal" role="spinbutton" aria-valuemin="-50" aria-valuemax="30" aria-valuenow="10" value="10" maxlength="8" required aria-describedby="rate-hint rate-error"><span aria-hidden="true">% a.a.</span>
+                    <div class="field-stepper" role="group" aria-label="Ajustar taxa anual">
+                      <button type="button" data-step-field="rate" data-increment="1" aria-label="Aumentar taxa anual" aria-controls="rate"></button>
+                      <button type="button" data-step-field="rate" data-increment="-1" aria-label="Diminuir taxa anual" aria-controls="rate"></button>
+                    </div>
+                  </div>
+                  <small id="rate-hint" class="field-hint">Taxa hipotética.</small>
+                  <small id="rate-error" class="field-error" hidden>Informe uma taxa de −50% a 30% ao ano.</small>
+                </div>
               </div>
-            </div>
-            <div class="presets" aria-label="Prazos rápidos" role="group">
-              <button type="button" data-years="5" aria-pressed="false">5 anos</button>
-              <button type="button" data-years="10" aria-pressed="true">10 anos</button>
-              <button type="button" data-years="20" aria-pressed="false">20 anos</button>
-            </div>
-          </form>
-          <aside class="projection-notes" aria-label="Premissas da projeção">
-            <p class="notice">Projeção ilustrativa, sem impostos, custos ou inflação.</p>
-          </aside>
-        </div>
-        <div class="result-summary" role="region" aria-labelledby="result-heading">
-          <div class="result-content">
-            <div class="result-balance">
-              <h2 class="eyebrow results-title" id="result-heading">SALDO BRUTO PROJETADO</h2>
-              <p class="result-amount" id="balance">–</p>
-              <p class="result-horizon" id="horizon">ao fim de 10 anos</p>
-            </div>
-            <dl class="breakdown">
-              <div><dt>Total aportado</dt><dd id="invested">–</dd></div>
-              <div><dt id="gain-label">Rendimento estimado</dt><dd id="earnings">–</dd></div>
-            </dl>
+              <div class="presets" aria-label="Prazos rápidos" role="group">
+                <button type="button" data-years="5" aria-pressed="false">5 anos</button>
+                <button type="button" data-years="10" aria-pressed="true">10 anos</button>
+                <button type="button" data-years="20" aria-pressed="false">20 anos</button>
+              </div>
+            </form>
+            <aside class="projection-notes" aria-label="Premissas da projeção">
+              <p class="notice">Projeção ilustrativa, sem impostos, custos ou inflação.</p>
+            </aside>
           </div>
         </div>
-        <div class="results" role="region" aria-label="Detalhes da projeção">
-          <figure class="projection" aria-labelledby="chart-title">
-            <figcaption id="chart-title">Evolução do patrimônio</figcaption>
-            <div class="chart-key" aria-hidden="true"><span><i class="legend-line"></i>Saldo projetado</span><span><i class="legend-line legend-contributed"></i>Total aportado</span></div>
-            <canvas id="chart" role="img" aria-label="Gráfico da evolução do saldo projetado e do total aportado"></canvas>
-          </figure>
-          <p id="input-status" class="field-error" hidden>Os resultados exibem o último cenário válido. Revise os campos destacados.</p>
-          <p id="result-status" class="sr-only" role="status"></p>
-          <noscript><p>Ative o JavaScript para usar o simulador.</p></noscript>
-          <details class="projection-data">
-            <summary>Ver valores por ano</summary>
-            <div class="table-scroll" tabindex="0" aria-label="Valores da projeção por ano">
-              <table aria-label="Evolução anual do investimento">
-                <thead><tr><th scope="col">Ano</th><th scope="col">Aportado</th><th scope="col">Saldo projetado</th></tr></thead>
-                <tbody id="annual-results"></tbody>
-              </table>
+        <div class="projection-column">
+          <div class="result-summary" role="region" aria-labelledby="result-heading">
+            <div class="result-content">
+              <div class="result-balance">
+                <h2 class="eyebrow results-title" id="result-heading">SALDO BRUTO PROJETADO</h2>
+                <p class="result-amount" id="balance">–</p>
+                <p class="result-horizon" id="horizon">ao fim de 10 anos</p>
+              </div>
+              <dl class="breakdown">
+                <div><dt>Total aportado</dt><dd id="invested">–</dd></div>
+                <div><dt id="gain-label">Rendimento estimado</dt><dd id="earnings">–</dd></div>
+              </dl>
             </div>
-          </details>
+          </div>
+          <div class="results" role="region" aria-label="Detalhes da projeção">
+            <figure class="projection" aria-labelledby="chart-title">
+              <figcaption id="chart-title">Evolução do patrimônio</figcaption>
+              <div class="chart-key" aria-hidden="true"><span><i class="legend-line"></i>Saldo projetado</span><span><i class="legend-line legend-contributed"></i>Total aportado</span></div>
+              <canvas id="chart" role="img" aria-label="Gráfico da evolução do saldo projetado e do total aportado"></canvas>
+            </figure>
+            <p id="input-status" class="field-error" hidden>Os resultados exibem o último cenário válido. Revise os campos destacados.</p>
+            <p id="result-status" class="sr-only" role="status"></p>
+            <noscript><p>Ative o JavaScript para usar o simulador.</p></noscript>
+            <details class="projection-data">
+              <summary>Ver valores por ano</summary>
+              <div class="table-scroll" tabindex="0" aria-label="Valores da projeção por ano">
+                <table aria-label="Evolução anual do investimento">
+                  <thead><tr><th scope="col">Ano</th><th scope="col">Aportado</th><th scope="col">Saldo projetado</th></tr></thead>
+                  <tbody id="annual-results"></tbody>
+                </table>
+              </div>
+            </details>
+          </div>
         </div>
       </div>
     </section>
@@ -605,9 +611,27 @@
       update();
     });
   }
+  const simulator = document.querySelector('.simulator');
+  const scenarioColumn = simulator.querySelector('.scenario-column');
+  const projectionColumn = simulator.querySelector('.projection-column');
+  const annualSummary = projectionColumn.querySelector('.projection-data summary');
+
+  function centerColumns() {
+    const scenarioHeight = scenarioColumn.getBoundingClientRect().height;
+    // Measure through the summary so opening the table does not shift either column.
+    const projectionHeight = annualSummary.getBoundingClientRect().bottom - projectionColumn.getBoundingClientRect().top;
+    const offset = (scenarioHeight - projectionHeight) / 2;
+    simulator.style.setProperty('--scenario-offset', Math.max(0, -offset) + 'px');
+    simulator.style.setProperty('--projection-offset', Math.max(0, offset) + 'px');
+  }
+
   new ResizeObserver(drawChart).observe(chart);
   document.fonts.ready.then(drawChart);
   update();
+  centerColumns();
+  const columnObserver = new ResizeObserver(centerColumns);
+  columnObserver.observe(scenarioColumn);
+  columnObserver.observe(projectionColumn);
   </script>
 </body>
 </html>
