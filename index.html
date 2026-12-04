@@ -63,9 +63,9 @@
   .button { display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; padding: .5rem 1.5rem; border-radius: 1.5rem; color: var(--paper); background: var(--wine); font-size: .875rem; font-weight: 500; text-decoration: none; white-space: nowrap; transition: background .16s ease; }
   .button:hover { background: var(--wine-hover); }
 
-  .hero { grid-area: hero; min-width: 0; align-self: center; }
+  .hero { grid-area: hero; min-width: 0; align-self: center; container-type: inline-size; }
   .eyebrow { color: var(--wine); font-size: .75rem; font-weight: 600; letter-spacing: .075em; line-height: 1.5; }
-  h1 { margin-top: .85rem; font-size: clamp(2.4rem, 4.45vw, 4.65rem); line-height: 1.08; font-weight: 400; letter-spacing: -.0475em; text-wrap: balance; }
+  h1 { margin-top: .75rem; font-size: clamp(1.4rem, 8.7cqi, 3.35rem); line-height: 1.08; font-weight: 400; letter-spacing: -.0475em; text-wrap: balance; }
   #simulador { scroll-margin-top: calc(var(--header-top) + var(--header-height) + 1rem); }
   .simulator { display: grid; grid-template-columns: minmax(16rem, .37fr) minmax(0, .63fr); grid-template-areas: "hero summary" "parameters results" "method annual"; align-items: start; column-gap: clamp(2.5rem, 5.35vw, 5.85rem); padding-top: clamp(1.4rem, 3.4vw, 3.45rem); }
   .scenario, .results { min-width: 0; margin-top: clamp(2.25rem, 5vh, 3.3rem); }
@@ -181,12 +181,10 @@
     .contact { align-items: flex-start; flex-direction: column; }
   }
   @media (max-width: 25rem) {
-    h1 { font-size: clamp(2.3rem,10.4vw,2.8rem); }
     .fields { grid-template-columns: 1fr; }
     .result-summary { padding-inline: 1.1rem; }
   }
   @media (min-width: 52.0625rem) {
-    h1 { font-size: clamp(2.4rem, min(3.05vw, 6.5vh), 4.35rem); }
     .simulator { padding-top: clamp(1.35rem, 3.35vh, 2.9rem); }
     .parameters h2 { margin-bottom: clamp(1rem, 2.4vh, 1.55rem); }
     .fields { grid-template-columns: repeat(2, minmax(0,1fr)); gap: clamp(.9rem, 2.2vh, 1.35rem) clamp(1rem, 2.3vw, 1.85rem); }
@@ -219,7 +217,7 @@
         <section class="hero" aria-labelledby="titulo">
           <div>
             <p class="eyebrow">SIMULADOR DE INVESTIMENTOS</p>
-            <h1 id="titulo">Até onde seu patrimônio pode chegar?</h1>
+            <h1 id="titulo">Até onde seu patrimônio<br> pode chegar?</h1>
           </div>
         </section>
         <div class="scenario">
