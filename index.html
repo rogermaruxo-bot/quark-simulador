@@ -339,12 +339,11 @@
   }));
   const rateField = fields.find(field => field.key === 'rate');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const chartMotionDuration = 260;
-  const chartIntervals = 120;
+  const chartMotionDuration = 340;
   let projection;
   let announcement;
   let chartStep;
-  let displayedLines;
+  let chartProgress = 1;
   let chartAnimation;
 
   function readField(field) {
@@ -422,25 +421,6 @@
     if (acceptable) render(values);
   }
 
-  function interpolateLines(from, to, progress) {
-    return {
-      balance: from.balance + (to.balance - from.balance) * progress,
-      invested: from.invested + (to.invested - from.invested) * progress
-    };
-  }
-
-  // Sample both lines over the same horizontal span, even when the term changes.
-  function sampleLines(points) {
-    if (points.length === chartIntervals + 1) return points;
-    const last = points.length - 1;
-    return Array.from({ length: chartIntervals + 1 }, (_, index) => {
-      const position = index * last / chartIntervals;
-      const before = Math.floor(position);
-      const after = Math.min(last, before + 1);
-      return interpolateLines(points[before], points[after], position - before);
-    });
-  }
-
   function updateChart(previousProjection) {
     if (!context) return;
     if (previousProjection?.length === projection.length && previousProjection.every((point, index) => (
@@ -450,35 +430,23 @@
     const maximum = Math.max(1, ...projection.flatMap(point => [point.invested, point.balance]));
     const unit = 10 ** Math.floor(Math.log10(maximum / 3));
     chartStep = [1, 2, 2.5, 5, 10].map(value => value * unit).find(value => value >= maximum / 3);
-    const ceiling = chartStep * 3;
-    const target = projection.map(point => ({ balance: point.balance / ceiling, invested: point.invested / ceiling }));
     cancelAnimationFrame(chartAnimation);
-    if (!displayedLines || reducedMotion.matches) {
-      displayedLines = target;
-      drawChart();
-      return;
-    }
+    chartProgress = previousProjection && !reducedMotion.matches ? 0 : 1;
+    drawChart();
+    if (chartProgress === 1) return;
 
-    const from = sampleLines(displayedLines);
-    const to = sampleLines(target);
     const start = performance.now();
-    function transition(now) {
-      const elapsed = Math.max(0, (now - start) / chartMotionDuration);
-      if (elapsed >= 1 || reducedMotion.matches) {
-        displayedLines = target;
-        drawChart();
-        return;
-      }
-      const progress = 1 - (1 - elapsed) ** 3;
-      displayedLines = from.map((point, index) => interpolateLines(point, to[index], progress));
+    function reveal(now) {
+      const elapsed = Math.min(1, Math.max(0, (now - start) / chartMotionDuration));
+      chartProgress = reducedMotion.matches ? 1 : 1 - (1 - elapsed) ** 2;
       drawChart();
-      chartAnimation = requestAnimationFrame(transition);
+      if (chartProgress < 1) chartAnimation = requestAnimationFrame(reveal);
     }
-    chartAnimation = requestAnimationFrame(transition);
+    chartAnimation = requestAnimationFrame(reveal);
   }
 
   function drawChart() {
-    if (!context || !displayedLines || !chart.clientWidth) return;
+    if (!context || !projection || !chart.clientWidth) return;
     const width = chart.clientWidth;
     const height = chart.clientHeight;
     const ratio = window.devicePixelRatio || 1;
@@ -518,11 +486,22 @@
       const year = Math.round(index * term / divisions);
       ctx.fillText(year === 0 ? 'Início' : year + 'a', x(year / term), bottom + 15);
     }
+    if (chartProgress === 0) return;
+    const ceiling = chartStep * 3;
+    const currentYear = chartProgress * term;
+    const completeYears = Math.floor(currentYear);
+    const partialYear = currentYear - completeYears;
+    const endpoint = x(chartProgress);
+
     function trace(key) {
-      ctx.moveTo(left, y(displayedLines[0][key]));
-      const last = displayedLines.length - 1;
-      for (let index = 1; index <= last; index++) {
-        ctx.lineTo(x(index / last), y(displayedLines[index][key]));
+      ctx.moveTo(left, y(projection[0][key] / ceiling));
+      for (let year = 1; year <= completeYears; year++) {
+        ctx.lineTo(x(year / term), y(projection[year][key] / ceiling));
+      }
+      if (partialYear > 0) {
+        const from = projection[completeYears][key];
+        const to = projection[completeYears + 1][key];
+        ctx.lineTo(endpoint, y((from + (to - from) * partialYear) / ceiling));
       }
     }
     const gradient = ctx.createLinearGradient(0, top, 0, bottom);
@@ -530,18 +509,20 @@
     gradient.addColorStop(1, '#661d2603');
     ctx.beginPath();
     trace('balance');
-    ctx.lineTo(right, bottom);
+    ctx.lineTo(endpoint, bottom);
     ctx.lineTo(left, bottom);
     ctx.closePath();
     ctx.fillStyle = gradient;
     ctx.fill();
 
     ctx.lineJoin = 'round';
+    ctx.lineCap = 'round';
     ctx.lineWidth = 2.25;
     ctx.strokeStyle = '#661d26';
     ctx.beginPath();
     trace('balance');
     ctx.stroke();
+    ctx.lineCap = 'butt';
     ctx.setLineDash([5,4]);
     ctx.lineWidth = 1.7;
     ctx.strokeStyle = '#856c65';
