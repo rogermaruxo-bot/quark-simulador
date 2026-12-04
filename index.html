@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4eee6">
+  <meta name="description" content="Simule a evolução do seu patrimônio com valor inicial, aportes mensais, prazo e taxa anual.">
+  <title>Simulador de investimentos | Quark Investimentos</title>
+  <link rel="icon" href="https://quark-investimentos.rogermaruxo.chatgpt.site/assets/quark-icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&amp;display=swap">
+  <style>
+  :root {
+    color-scheme:light;
+    --paper:#f4eee6;
+    --ink:#281e1d;
+    --muted:#655350;
+    --wine:#661d26;
+    --wine-hover:#7c2935;
+    --border:#d9c8be;
+  }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; color:var(--ink); background:var(--paper); font:400 1rem/1.5 'Instrument Sans','Segoe UI',Arial,sans-serif; -webkit-font-smoothing:antialiased; }
+  body::before { content:''; position:fixed; inset:0; z-index:-1; background:url('https://quark-investimentos.rogermaruxo.chatgpt.site/assets/papel.jpg') repeat; background-size:190px auto; opacity:.78; pointer-events:none; }
+  :focus-visible { outline:2px solid #a14d5a; outline-offset:4px; }
+  button, input { font:inherit; color:inherit; }
+  button, summary { cursor:pointer; }
+  a { color:inherit; }
+  img { display:block; max-width:100%; }
+  p, h1, h2, dl, dd, figure { margin:0; }
+  [hidden] { display:none!important; }
+  .wrap { width:min(100% - 2 * clamp(1.15rem,5.4vw,5.125rem),75rem); margin-inline:auto; }
+  .sr-only, .skip-link:not(:focus) { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+  .skip-link:focus { position:fixed; z-index:5; inset:1rem auto auto 1rem; padding:.75rem; background:var(--paper); }
+  .site-header { padding-top:1.5rem; }
+  .nav-shell { display:flex; align-items:center; justify-content:space-between; min-height:3.6rem; padding:.16rem .6rem .16rem .65rem; background:#faf5eecc; border:1px solid #dfd0c4; border-radius:2rem; backdrop-filter:blur(12px); }
+  .brand { display:inline-flex; align-items:center; flex:none; }
+  .brand img { width:7.5rem; height:auto; }
+  .site-link, .button { display:inline-flex; align-items:center; justify-content:center; min-height:2.65rem; padding:.5rem 1rem; border-radius:2rem; font-size:.875rem; font-weight:600; text-decoration:none; transition:background .16s ease; }
+  .site-link { color:var(--wine); border:1px solid #ded0c6; }
+  .site-link:hover { background:#eee1d7; }
+  .button { min-height:3rem; padding-inline:1.25rem; color:var(--paper); background:var(--wine); }
+  .button:hover { background:var(--wine-hover); }
+  .hero { display:grid; grid-template-columns:1.8fr 1fr; align-items:end; gap:1.25rem 3rem; padding-block:clamp(2.45rem,5.4vw,5rem) clamp(1.75rem,3.35vw,3.15rem); }
+  .eyebrow { color:var(--wine); font-size:.79rem; font-weight:650; letter-spacing:.107em; line-height:1.32; }
+  h1 { margin-top:.65rem; font-size:clamp(2.75rem,5.1vw,4.75rem); line-height:1.01; font-weight:500; letter-spacing:-.065em; text-wrap:balance; }
+  .hero-copy { max-width:20.5rem; justify-self:end; margin-bottom:.36rem; color:var(--muted); font-size:clamp(1rem,1.35vw,1.125rem); }
+  #simulador { scroll-margin-top:1rem; }
+  .simulator { display:grid; grid-template-columns:minmax(17rem,.84fr) minmax(0,1.16fr); overflow:hidden; border:1px solid #ddcbc0; border-radius:.65rem; background:#fbf6ef; }
+  .parameters, .results { min-width:0; padding:clamp(1.4rem,3.05vw,2.65rem); }
+  .parameters h2 { font-size:1.65rem; font-weight:550; letter-spacing:-.038em; margin-bottom:1.55rem; }
+  .fields { display:grid; gap:.95rem; }
+  .field { min-width:0; }
+  .field label { display:block; font-size:.9rem; font-weight:600; margin-bottom:.32rem; }
+  .field-box { display:flex; align-items:center; gap:.6rem; min-height:3.05rem; padding:0 .75rem; border:1px solid #bcaa9d; border-radius:.34rem; background:#fffdf9; }
+  .field-box:focus-within { border-color:var(--wine); box-shadow:0 0 0 1px var(--wine); }
+  .field-box:has([aria-invalid=true]) { border-color:#9a3446; }
+  .field-box input { width:100%; min-width:0; padding:.62rem 0; border:0; outline:none; background:transparent; font-size:1.0625rem; font-weight:550; font-variant-numeric:tabular-nums; }
+  .field-box span { flex:none; color:var(--muted); font-size:.875rem; }
+  .field-box input[type=number] { appearance:textfield; }
+  .field-box input::-webkit-inner-spin-button, .field-box input::-webkit-outer-spin-button { appearance:none; }
+  .field-hint, .field-error { display:block; margin-top:.38rem; font-size:.8125rem; }
+  .field-hint { color:var(--muted); }
+  .field-error { color:#8a293b; }
+  .presets { display:flex; flex-wrap:wrap; gap:.45rem; margin-top:.6rem; }
+  .presets button { min-height:2.2rem; padding:.22rem .73rem; border:1px solid #d6c1b7; border-radius:2rem; background:transparent; font-size:.875rem; }
+  .presets button:hover { border-color:var(--wine); }
+  .presets [aria-pressed=true] { color:var(--wine); background:#efe0dc; border-color:#bd9296; font-weight:650; }
+  .results { color:var(--paper); background:linear-gradient(135deg,#5b2530,#36141a 92%); }
+  .results :focus-visible { outline-color:#f2bdc3; }
+  .results-title { color:#f2dada; }
+  .result-amount { margin-top:.43rem; font-size:clamp(2.05rem,4.15vw,4rem); line-height:1.12; font-weight:500; letter-spacing:-.063em; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
+  .result-amount.compact { font-size:clamp(1.6rem,3.1vw,2.9rem); }
+  .result-horizon { margin-top:.24rem; color:#e8ced0; font-size:.875rem; }
+  .breakdown { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.6rem 1.2rem; border-block:1px solid #f4eee639; margin-top:1.15rem; padding-block:.76rem; }
+  .breakdown dt, .chart-key { color:#eddbd7; font-size:.8125rem; }
+  .breakdown dd { font-size:clamp(.98rem,1.7vw,1.35rem); font-weight:600; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
+  .projection { margin-top:.95rem; }
+  .projection figcaption { font-size:.9375rem; font-weight:600; }
+  .chart-key { display:flex; flex-wrap:wrap; gap:.3rem 1rem; margin-block:.23rem .4rem; }
+  .chart-key span { white-space:nowrap; }
+  .legend-line { display:inline-block; width:.85rem; margin-right:.4rem; translate:0 -.2em; border-top:2px solid #efb1b9; }
+  .legend-contributed { border-color:#c4a9a4; border-top-style:dashed; }
+  #chart { display:block; width:100%; height:10.85rem; }
+  .projection-data summary { color:#f2dede; width:fit-content; padding:.35rem 0; font-size:.85rem; font-weight:550; }
+  .table-scroll { margin-top:.45rem; max-height:14rem; overflow:auto; border:1px solid #f4eee640; border-radius:.35rem; }
+  table { width:100%; border-collapse:collapse; color:var(--paper); background:#482029; font-size:.85rem; font-variant-numeric:tabular-nums; }
+  th, td { padding:.44rem .5rem; text-align:right; white-space:nowrap; }
+  th:first-child, td:first-child { text-align:left; }
+  th { position:sticky; top:0; background:#592a34; }
+  td { border-top:1px solid #f4eee633; }
+  .results .field-error { color:#ffccd0; }
+  .notice, .method { font-size:.875rem; color:var(--muted); }
+  .notice { margin-top:.85rem; }
+  .method { margin-top:.22rem; }
+  .method summary { width:fit-content; color:var(--wine); font-weight:600; }
+  .method p { max-width:46rem; padding-top:.45rem; }
+  .contact { display:flex; align-items:center; justify-content:space-between; gap:1.25rem 2rem; margin-top:clamp(2rem,5vw,3.75rem); padding-block:1.5rem; border-top:1px solid var(--border); }
+  .contact h2 { font-size:clamp(1.45rem,2.5vw,2.05rem); font-weight:550; letter-spacing:-.04em; line-height:1.14; }
+  .contact p { margin-top:.4rem; color:var(--muted); }
+  .footer { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:.6rem 1.25rem; padding-block:1.2rem 1.45rem; border-top:1px solid var(--border); color:var(--muted); font-size:.8125rem; }
+  .footer nav { display:flex; flex-wrap:wrap; gap:.45rem 1.2rem; }
+  .footer a { text-decoration:none; }
+  .footer a:hover { text-decoration:underline; text-underline-offset:.2em; }
+  @media (max-width:52rem) {
+    .hero { grid-template-columns:1fr; gap:.8rem; }
+    h1 { text-wrap:initial; }
+    .wide-break { display:none; }
+    .hero-copy { justify-self:start; max-width:none; }
+  }
+  @media (max-width:44rem) {
+    .site-header { padding-top:.9rem; }
+    .nav-shell { padding-left:.35rem; }
+    .hero { padding-top:2.3rem; }
+    .simulator { grid-template-columns:1fr; }
+    .parameters h2 { margin-bottom:1.05rem; }
+    .fields { grid-template-columns:repeat(2,minmax(0,1fr)); gap:.85rem .65rem; }
+    .presets button { padding-inline:.5rem; }
+    .contact { align-items:flex-start; flex-direction:column; }
+  }
+  @media (max-width:25rem) {
+    h1 { font-size:clamp(2.35rem,10.6vw,2.8rem); }
+    .fields { grid-template-columns:1fr; }
+    .parameters, .results { padding-inline:1.1rem; }
+  }
+  @media (prefers-reduced-motion:reduce) {
+    *, *::before, *::after { scroll-behavior:auto!important; transition:none!important; }
+  }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#simulador">Ir para o simulador</a>
+  <header class="site-header wrap">
+    <nav class="nav-shell" aria-label="Quark Investimentos">
+      <a class="brand" href="https://quark-investimentos.rogermaruxo.chatgpt.site/" aria-label="Site da Quark Investimentos">
+        <img src="https://quark-investimentos.rogermaruxo.chatgpt.site/assets/fidelity/quark-tablet-oficial.svg" alt="Quark" width="138" height="55">
+      </a>
+      <a class="site-link" href="https://quark-investimentos.rogermaruxo.chatgpt.site/">Abrir site da Quark</a>
+    </nav>
+  </header>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="titulo">
+      <div>
+        <p class="eyebrow">SIMULADOR DE INVESTIMENTOS</p>
+        <h1 id="titulo">Até onde seu patrimônio<br class="wide-break"> pode chegar?</h1>
+      </div>
+      <p class="hero-copy">Explore o efeito do tempo, dos aportes e da taxa de retorno sobre seus investimentos.</p>
+    </section>
+    <section id="simulador" aria-label="Simulador de investimentos">
+      <div class="simulator">
+        <form id="parameters" class="parameters" autocomplete="off" aria-labelledby="parametros">
+          <h2 id="parametros">Seu cenário</h2>
+          <div class="fields">
+            <div class="field">
+              <label for="initial">Valor inicial</label>
+              <div class="field-box"><span aria-hidden="true">R$</span><input id="initial" name="initial" inputmode="decimal" value="100.000" maxlength="19" required aria-describedby="initial-error"></div>
+              <small id="initial-error" class="field-error" hidden>Informe um valor de R$ 0 a R$ 100 milhões.</small>
+            </div>
+            <div class="field">
+              <label for="contribution">Aporte mensal</label>
+              <div class="field-box"><span aria-hidden="true">R$</span><input id="contribution" name="contribution" inputmode="decimal" value="2.000" maxlength="19" required aria-describedby="contribution-error"></div>
+              <small id="contribution-error" class="field-error" hidden>Informe um valor de R$ 0 a R$ 10 milhões.</small>
+            </div>
+            <div class="field">
+              <label for="term">Prazo</label>
+              <div class="field-box"><input id="term" name="term" type="number" inputmode="numeric" min="1" max="40" step="1" value="10" required aria-describedby="term-error"><span aria-hidden="true">anos</span></div>
+              <small id="term-error" class="field-error" hidden>Informe um número inteiro de 1 a 40 anos.</small>
+              <div class="presets" aria-label="Prazos rápidos" role="group">
+                <button type="button" data-years="5" aria-pressed="false">5 anos</button>
+                <button type="button" data-years="10" aria-pressed="true">10 anos</button>
+                <button type="button" data-years="20" aria-pressed="false">20 anos</button>
+              </div>
+            </div>
+            <div class="field">
+              <label for="rate">Taxa anual estimada</label>
+              <div class="field-box"><input id="rate" name="rate" inputmode="decimal" value="10" maxlength="8" required aria-describedby="rate-hint rate-error"><span aria-hidden="true">% a.a.</span></div>
+              <small id="rate-hint" class="field-hint">Taxa hipotética. Você pode editar.</small>
+              <small id="rate-error" class="field-error" hidden>Informe uma taxa de −50% a 30% ao ano.</small>
+            </div>
+          </div>
+        </form>
+        <div class="results" aria-labelledby="result-heading">
+          <h2 class="eyebrow results-title" id="result-heading">SALDO BRUTO PROJETADO</h2>
+          <p class="result-amount" id="balance">–</p>
+          <p class="result-horizon" id="horizon">ao fim de 10 anos</p>
+          <dl class="breakdown">
+            <div><dt>Total aportado</dt><dd id="invested">–</dd></div>
+            <div><dt id="gain-label">Rendimento estimado</dt><dd id="earnings">–</dd></div>
+          </dl>
+          <figure class="projection" aria-labelledby="chart-title">
+            <figcaption id="chart-title">Evolução do patrimônio</figcaption>
+            <div class="chart-key" aria-hidden="true"><span><i class="legend-line"></i>Saldo projetado</span><span><i class="legend-line legend-contributed"></i>Total aportado</span></div>
+            <canvas id="chart" role="img" aria-label="Gráfico da evolução do saldo projetado e do total aportado"></canvas>
+            <details class="projection-data">
+              <summary>Ver valores por ano</summary>
+              <div class="table-scroll" tabindex="0" aria-label="Valores da projeção por ano">
+                <table aria-label="Evolução anual do investimento">
+                  <thead><tr><th scope="col">Ano</th><th scope="col">Aportado</th><th scope="col">Saldo projetado</th></tr></thead>
+                  <tbody id="annual-results"></tbody>
+                </table>
+              </div>
+            </details>
+          </figure>
+          <p id="input-status" class="field-error" hidden>Os resultados exibem o último cenário válido. Revise os campos destacados.</p>
+          <p id="result-status" class="sr-only" role="status"></p>
+          <noscript><p>Ative o JavaScript para usar o simulador.</p></noscript>
+        </div>
+      </div>
+      <p class="notice">Projeção bruta e ilustrativa. Não considera impostos, custos nem inflação.</p>
+      <details class="method">
+        <summary>Premissas da simulação</summary>
+        <p>Juros compostos com taxa constante, convertida de anual para mensal. Os aportes entram no fim de cada mês. Os valores são brutos, sem impostos, custos ou inflação. A projeção é ilustrativa e não garante retorno futuro.</p>
+      </details>
+    </section>
+    <section class="contact" aria-labelledby="assessoria">
+      <div>
+        <h2 id="assessoria">Quer conversar sobre seu cenário?</h2>
+        <p>Um assessor da Quark pode ajudar você a avaliar seus objetivos e prazos.</p>
+      </div>
+      <a class="button" href="https://wa.me/551147700205?text=Ol%C3%A1%21%20Vim%20pelo%20simulador%20de%20investimentos%20e%20gostaria%20de%20falar%20com%20um%20assessor." target="_blank" rel="noopener noreferrer">Falar com um assessor</a>
+    </section>
+  </main>
+  <footer class="footer wrap">
+    <p>Quark Investimentos AI Ltda. · Assessoria credenciada à Safra Corretora de Valores e Câmbio Ltda.</p>
+    <nav aria-label="Links institucionais">
+      <a href="https://quarkinvestimentos.com.br/politica-de-privacidade/">Privacidade</a>
+      <a href="https://www.safra.com.br/safra-invest/escritorios-credenciados.htm">Credenciamento</a>
+    </nav>
+  </footer>
+  <script>
+  const form = document.getElementById('parameters');
+  const chart = document.getElementById('chart');
+  const context = chart.getContext('2d');
+  const balanceOutput = document.getElementById('balance');
+  const presets = [...form.querySelectorAll('[data-years]')];
+  const money = new Intl.NumberFormat('pt-BR', {style:'currency', currency:'BRL'});
+  const compact = new Intl.NumberFormat('pt-BR', {notation:'compact', maximumFractionDigits:1});
+  const decimal = new Intl.NumberFormat('pt-BR', {maximumFractionDigits:2});
+  const fields = [
+    { key:'initial', min:0, max:100_000_000, currency:true },
+    { key:'contribution', min:0, max:10_000_000, currency:true },
+    { key:'term', min:1, max:40, integer:true },
+    { key:'rate', min:-50, max:30 }
+  ].map(field => ({ ...field, input:form.elements.namedItem(field.key), error:document.getElementById(field.key + '-error') }));
+  let projection;
+  let announcement;
+
+  function readField(field) {
+    if (field.integer) return field.input.valueAsNumber;
+    const value = field.input.value.trim().replace(/^R\$\s*/, '').replace(/^−/, '-');
+    if (field.currency && /^\d{1,3}(\.\d{3})+(,\d{1,2})?$/.test(value)) {
+      return Number(value.replaceAll('.', '').replace(',', '.'));
+    }
+    return /^-?\d+([,.]\d{1,2})?$/.test(value) ? Number(value.replace(',', '.')) : NaN;
+  }
+
+  function valid(field, value) {
+    return Number.isFinite(value) && value >= field.min && value <= field.max && (!field.integer || Number.isInteger(value));
+  }
+
+  function render({ initial, contribution, term, rate }) {
+    const monthlyRate = Math.expm1(Math.log1p(rate / 100) / 12);
+    let balance = initial;
+    projection = [{ year:0, balance, invested:initial }];
+    for (let year = 1; year <= term; year++) {
+      for (let month = 0; month < 12; month++) balance += balance * monthlyRate + contribution;
+      projection.push({ year, balance, invested:initial + contribution * year * 12 });
+    }
+    const { invested } = projection.at(-1);
+    const earnings = balance - invested;
+    const period = term === 1 ? '1 ano' : term + ' anos';
+    balanceOutput.textContent = money.format(balance);
+    balanceOutput.classList.toggle('compact', balanceOutput.textContent.length > 17);
+    document.getElementById('horizon').textContent = 'ao fim de ' + period;
+    document.getElementById('invested').textContent = money.format(invested);
+    document.getElementById('earnings').textContent = money.format(earnings);
+    document.getElementById('gain-label').textContent = earnings < 0 ? 'Perda estimada' : 'Rendimento estimado';
+    document.getElementById('annual-results').replaceChildren(...projection.map(point => {
+      const row = document.createElement('tr');
+      for (const value of [point.year, money.format(point.invested), money.format(point.balance)]) {
+        row.insertCell().textContent = value;
+      }
+      return row;
+    }));
+    chart.setAttribute('aria-label', 'Evolução do saldo e do total aportado em ' + period + '. Saldo final de ' + money.format(balance) + '.');
+    drawChart();
+    announcement = setTimeout(() => {
+      document.getElementById('result-status').textContent = 'Saldo bruto projetado de ' + money.format(balance) + ' ao fim de ' + period + '.';
+    }, 450);
+  }
+
+  function update() {
+    clearTimeout(announcement);
+    const values = {};
+    let acceptable = true;
+    for (const field of fields) {
+      const value = readField(field);
+      const okay = valid(field, value);
+      field.input.setAttribute('aria-invalid', String(!okay));
+      field.error.hidden = okay;
+      values[field.key] = value;
+      acceptable = acceptable && okay;
+    }
+    for (const button of presets) {
+      button.setAttribute('aria-pressed', String(Number(button.dataset.years) === values.term));
+    }
+    document.getElementById('input-status').hidden = acceptable;
+    if (acceptable) render(values);
+  }
+
+  function drawChart() {
+    if (!context || !projection || !chart.clientWidth) return;
+    const width = chart.clientWidth;
+    const height = chart.clientHeight;
+    const ratio = window.devicePixelRatio || 1;
+    chart.width = Math.round(width * ratio);
+    chart.height = Math.round(height * ratio);
+    const ctx = context;
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    const term = projection.length - 1;
+    const maximum = Math.max(1, ...projection.flatMap(point => [point.invested, point.balance]));
+    const unit = 10 ** Math.floor(Math.log10(maximum / 3));
+    const step = [1, 2, 2.5, 5, 10].map(value => value * unit).find(value => value >= maximum / 3);
+    const label = value => 'R$ ' + compact.format(value);
+    ctx.font = '12px Instrument Sans, Segoe UI, sans-serif';
+    const left = Math.ceil(ctx.measureText(label(step * 3)).width) + 10;
+    const right = width - 18;
+    const top = 12;
+    const bottom = height - 26;
+    const x = year => left + year / term * (right - left);
+    const y = value => bottom - value / (step * 3) * (bottom - top);
+
+    ctx.strokeStyle = '#f4eee62b';
+    ctx.fillStyle = '#e5cdce';
+    ctx.textBaseline = 'middle';
+    ctx.textAlign = 'right';
+    for (let tick = 0; tick <= 3; tick++) {
+      const position = y(step * tick);
+      ctx.beginPath();
+      ctx.moveTo(left, position);
+      ctx.lineTo(right, position);
+      ctx.stroke();
+      ctx.fillText(label(step * tick), left - 8, position);
+    }
+    const divisions = Math.min(term, width < 360 ? 3 : 5);
+    ctx.textAlign = 'center';
+    for (let index = 0; index <= divisions; index++) {
+      const year = Math.round(index * term / divisions);
+      ctx.fillText(year === 0 ? 'Início' : year + 'a', x(year), bottom + 15);
+    }
+    function trace(key) {
+      ctx.moveTo(x(0), y(projection[0][key]));
+      for (const point of projection.slice(1)) ctx.lineTo(x(point.year), y(point[key]));
+    }
+    const gradient = ctx.createLinearGradient(0, top, 0, bottom);
+    gradient.addColorStop(0, '#edb4ba42');
+    gradient.addColorStop(1, '#edb4ba03');
+    ctx.beginPath();
+    trace('balance');
+    ctx.lineTo(right, bottom);
+    ctx.lineTo(left, bottom);
+    ctx.closePath();
+    ctx.fillStyle = gradient;
+    ctx.fill();
+
+    ctx.lineJoin = 'round';
+    ctx.lineWidth = 2.25;
+    ctx.strokeStyle = '#efb1b9';
+    ctx.beginPath();
+    trace('balance');
+    ctx.stroke();
+    ctx.setLineDash([5,4]);
+    ctx.lineWidth = 1.7;
+    ctx.strokeStyle = '#c4a9a4';
+    ctx.beginPath();
+    trace('invested');
+    ctx.stroke();
+    ctx.setLineDash([]);
+  }
+
+  form.addEventListener('submit', event => event.preventDefault());
+  form.addEventListener('input', update);
+  form.addEventListener('focusout', event => {
+    const field = fields.find(item => item.input === event.target);
+    if (!field || field.integer) return;
+    const value = readField(field);
+    if (valid(field, value)) field.input.value = decimal.format(value);
+  });
+  for (const button of presets) {
+    button.addEventListener('click', () => {
+      form.elements.term.value = button.dataset.years;
+      update();
+    });
+  }
+  new ResizeObserver(drawChart).observe(chart);
+  document.fonts.ready.then(drawChart);
+  update();
+  </script>
+</body>
+</html>
