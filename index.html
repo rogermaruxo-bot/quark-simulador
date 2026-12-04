@@ -71,6 +71,7 @@
   .scenario { min-width: 0; margin-top: clamp(2.25rem, 5vh, 3.3rem); }
   .scenario-column, .projection-column { min-width: 0; }
   .results { min-width: 0; margin-top: clamp(1.45rem, 3.4vh, 2.4rem); container: results / inline-size; }
+  .parameters { container: scenario / inline-size; }
   .parameters h2 { font-size: clamp(1.35rem, 1.9vw, 1.75rem); font-weight: 400; letter-spacing: -.03em; line-height: 1.2; margin-bottom: 1.75rem; }
   .fields { display: grid; gap: clamp(1.55rem, 2.6vw, 2rem); }
   .field { min-width: 0; }
@@ -104,6 +105,12 @@
   .presets [aria-pressed=true]:hover { color: var(--paper); background: var(--wine-hover); }
   .period-picker { gap: .55rem .42rem; }
   .period-picker button { padding-inline: .55rem; }
+  .parameters[data-mode="reference"] .period-picker { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .parameters[data-mode="reference"] .period-picker button { padding-inline: .15rem; white-space: nowrap; }
+  @container scenario (min-width: 23rem) {
+    .parameters[data-mode="reference"] .period-picker { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .parameters[data-mode="reference"] .period-picker button { font-size: .8125rem; }
+  }
   .product-picker { margin-top: .95rem; }
 
   .result-summary { display: flex; flex-direction: column; justify-content: center; container-type: inline-size; min-width: 0; padding: clamp(1.5rem, 2.55vw, 2.6rem); color: var(--paper); background: linear-gradient(112deg, rgb(70 20 28 / 92%) 0%, rgb(65 21 28 / 92%) 60%, rgb(102 31 42 / 92%) 100%); border-radius: .875rem; }
@@ -234,7 +241,7 @@
             </div>
           </section>
           <div class="scenario">
-            <form id="parameters" class="parameters" autocomplete="off" aria-labelledby="parametros">
+            <form id="parameters" class="parameters" data-mode="reference" autocomplete="off" aria-labelledby="parametros">
               <h2 id="parametros">Seu cenário</h2>
               <div class="fields">
                 <div class="field">
@@ -540,6 +547,7 @@
 
   function selectProduct(product) {
     selectedProduct = product;
+    form.dataset.mode = product;
     const historical = product === 'fund';
     const reference = product === 'reference';
     const campaign = product === 'cdb';
