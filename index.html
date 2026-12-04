@@ -100,21 +100,27 @@
   .presets [aria-pressed=true] { color: var(--paper); background: var(--wine); border-color: var(--wine); font-weight: 500; }
   .presets [aria-pressed=true]:hover { color: var(--paper); background: var(--wine-hover); }
 
-  .result-summary { grid-area: summary; align-self: stretch; display: flex; flex-direction: column; justify-content: center; min-width: 0; padding: clamp(1.5rem, 2.55vw, 2.6rem); color: var(--paper); background: linear-gradient(112deg, rgb(70 20 28 / 92%) 0%, rgb(65 21 28 / 92%) 60%, rgb(102 31 42 / 92%) 100%); border-radius: .875rem; }
+  .result-summary { grid-area: summary; align-self: stretch; display: flex; flex-direction: column; justify-content: center; container-type: inline-size; min-width: 0; padding: clamp(1.5rem, 2.55vw, 2.6rem); color: var(--paper); background: linear-gradient(112deg, rgb(70 20 28 / 92%) 0%, rgb(65 21 28 / 92%) 60%, rgb(102 31 42 / 92%) 100%); border-radius: .875rem; }
+  .result-content { display: grid; align-items: center; gap: 1.25rem clamp(1.25rem, 4cqi, 2.5rem); }
+  .result-balance { min-width: 0; }
   .results-title { color: var(--paper); }
-  .result-amount { margin-top: .43rem; font-size: clamp(2.05rem, 3.95vw, 4.15rem); line-height: 1.08; font-weight: 400; letter-spacing: -.0475em; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
-  .result-amount.compact { font-size: clamp(1.65rem, 3.05vw, 3.25rem); }
+  .result-amount { margin-top: .43rem; font-size: clamp(2.05rem, min(3.95vw, 7.3cqi), 4.15rem); line-height: 1.08; font-weight: 400; letter-spacing: -.0475em; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  .result-amount.compact { font-size: clamp(1.65rem, min(3.05vw, 5.6cqi), 3.25rem); }
   .result-horizon { margin-top: .28rem; color: #ead9d4; font-size: .875rem; }
   .breakdown { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .75rem 1.5rem; }
-  .breakdown dt { color: var(--muted); font-size: .8125rem; }
-  .breakdown dd { font-size: clamp(1rem, 1.65vw, 1.45rem); font-weight: 400; line-height: 1.35; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
-  .projection { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; column-gap: .85rem; margin-top: clamp(2rem, 3.45vw, 3rem); }
+  .breakdown dt { color: #ead9d4; font-size: .8125rem; }
+  .breakdown dd { margin-top: .15rem; font-size: clamp(1rem, 3.5cqi, 1.25rem); font-weight: 400; line-height: 1.25; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  @container (min-width: 29rem) {
+    .result-content { grid-template-columns: minmax(0, 1fr) minmax(0, .57fr); }
+    .breakdown { grid-template-columns: minmax(0, 1fr); }
+  }
+  .projection { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; column-gap: .85rem; }
   .projection figcaption { font-size: 1.0625rem; font-weight: 400; letter-spacing: -.012em; }
-  .chart-key { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: .3rem 1rem; margin-block: .2rem .53rem; color: var(--muted); font-size: .8125rem; }
+  .chart-key { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: .3rem 1rem; color: var(--muted); font-size: .8125rem; }
   .chart-key span { white-space: nowrap; }
   .legend-line { display: inline-block; width: .85rem; margin-right: .4rem; translate: 0 -.2em; border-top: 2px solid var(--wine); }
   .legend-contributed { border-color: #856c65; border-top-style: dashed; }
-  #chart { grid-column: 1 / -1; display: block; width: 100%; height: clamp(12rem, 28vw, 15rem); }
+  #chart { grid-column: 1 / -1; display: block; width: 100%; height: clamp(12rem, 28vw, 15rem); margin-top: .85rem; }
   .method, .projection-data { min-width: 0; margin-top: 1.15rem; }
   .method { grid-area: method; }
   .projection-data { grid-area: annual; }
@@ -189,8 +195,7 @@
     .parameters h2 { margin-bottom: clamp(1rem, 2.4vh, 1.55rem); }
     .fields { grid-template-columns: repeat(2, minmax(0,1fr)); gap: clamp(.9rem, 2.2vh, 1.35rem) clamp(1rem, 2.3vw, 1.85rem); }
     .result-summary { padding-block: clamp(1.05rem, 2.5vh, 2.15rem); }
-    .result-amount:not(.compact) { font-size: clamp(2rem, min(3.95vw, 6.25vh), 4.15rem); }
-    .projection { margin-top: clamp(1.55rem, 3.7vh, 2.45rem); }
+    .result-amount:not(.compact) { font-size: clamp(2rem, min(3.95vw, 6.25vh, 7.3cqi), 4.15rem); }
     #chart { height: clamp(14.2rem, 37vh, 24rem); }
   }
   @media (max-width: 38rem) {
@@ -269,15 +274,19 @@
           </aside>
         </div>
         <div class="result-summary" role="region" aria-labelledby="result-heading">
-          <h2 class="eyebrow results-title" id="result-heading">SALDO BRUTO PROJETADO</h2>
-          <p class="result-amount" id="balance">–</p>
-          <p class="result-horizon" id="horizon">ao fim de 10 anos</p>
+          <div class="result-content">
+            <div class="result-balance">
+              <h2 class="eyebrow results-title" id="result-heading">SALDO BRUTO PROJETADO</h2>
+              <p class="result-amount" id="balance">–</p>
+              <p class="result-horizon" id="horizon">ao fim de 10 anos</p>
+            </div>
+            <dl class="breakdown">
+              <div><dt>Total aportado</dt><dd id="invested">–</dd></div>
+              <div><dt id="gain-label">Rendimento estimado</dt><dd id="earnings">–</dd></div>
+            </dl>
+          </div>
         </div>
         <div class="results" role="region" aria-label="Detalhes da projeção">
-          <dl class="breakdown">
-            <div><dt>Total aportado</dt><dd id="invested">–</dd></div>
-            <div><dt id="gain-label">Rendimento estimado</dt><dd id="earnings">–</dd></div>
-          </dl>
           <figure class="projection" aria-labelledby="chart-title">
             <figcaption id="chart-title">Evolução do patrimônio</figcaption>
             <div class="chart-key" aria-hidden="true"><span><i class="legend-line"></i>Saldo projetado</span><span><i class="legend-line legend-contributed"></i>Total aportado</span></div>
