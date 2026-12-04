@@ -338,8 +338,14 @@
     increment: Number(button.dataset.increment)
   }));
   const rateField = fields.find(field => field.key === 'rate');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const chartMotionDuration = 260;
+  const chartIntervals = 120;
   let projection;
   let announcement;
+  let chartStep;
+  let displayedLines;
+  let chartAnimation;
 
   function readField(field) {
     if (field.integer) return field.input.valueAsNumber;
@@ -357,6 +363,7 @@
   function render({ initial, contribution, term, rate }) {
     const monthlyRate = Math.expm1(Math.log1p(rate / 100) / 12);
     let balance = initial;
+    const previousProjection = projection;
     projection = [{ year:0, balance, invested:initial }];
     for (let year = 1; year <= term; year++) {
       for (let month = 0; month < 12; month++) balance += balance * monthlyRate + contribution;
@@ -379,7 +386,7 @@
       return row;
     }));
     chart.setAttribute('aria-label', 'Evolução do saldo e do total aportado em ' + period + '. Saldo final de ' + money.format(balance) + '.');
-    drawChart();
+    updateChart(previousProjection);
     announcement = setTimeout(() => {
       document.getElementById('result-status').textContent = 'Saldo bruto projetado de ' + money.format(balance) + ' ao fim de ' + period + '.';
     }, 450);
@@ -415,49 +422,108 @@
     if (acceptable) render(values);
   }
 
+  function interpolateLines(from, to, progress) {
+    return {
+      balance: from.balance + (to.balance - from.balance) * progress,
+      invested: from.invested + (to.invested - from.invested) * progress
+    };
+  }
+
+  // Sample both lines over the same horizontal span, even when the term changes.
+  function sampleLines(points) {
+    if (points.length === chartIntervals + 1) return points;
+    const last = points.length - 1;
+    return Array.from({ length: chartIntervals + 1 }, (_, index) => {
+      const position = index * last / chartIntervals;
+      const before = Math.floor(position);
+      const after = Math.min(last, before + 1);
+      return interpolateLines(points[before], points[after], position - before);
+    });
+  }
+
+  function updateChart(previousProjection) {
+    if (!context) return;
+    if (previousProjection?.length === projection.length && previousProjection.every((point, index) => (
+      point.balance === projection[index].balance && point.invested === projection[index].invested
+    ))) return;
+
+    const maximum = Math.max(1, ...projection.flatMap(point => [point.invested, point.balance]));
+    const unit = 10 ** Math.floor(Math.log10(maximum / 3));
+    chartStep = [1, 2, 2.5, 5, 10].map(value => value * unit).find(value => value >= maximum / 3);
+    const ceiling = chartStep * 3;
+    const target = projection.map(point => ({ balance: point.balance / ceiling, invested: point.invested / ceiling }));
+    cancelAnimationFrame(chartAnimation);
+    if (!displayedLines || reducedMotion.matches) {
+      displayedLines = target;
+      drawChart();
+      return;
+    }
+
+    const from = sampleLines(displayedLines);
+    const to = sampleLines(target);
+    const start = performance.now();
+    function transition(now) {
+      const elapsed = Math.max(0, (now - start) / chartMotionDuration);
+      if (elapsed >= 1 || reducedMotion.matches) {
+        displayedLines = target;
+        drawChart();
+        return;
+      }
+      const progress = 1 - (1 - elapsed) ** 3;
+      displayedLines = from.map((point, index) => interpolateLines(point, to[index], progress));
+      drawChart();
+      chartAnimation = requestAnimationFrame(transition);
+    }
+    chartAnimation = requestAnimationFrame(transition);
+  }
+
   function drawChart() {
-    if (!context || !projection || !chart.clientWidth) return;
+    if (!context || !displayedLines || !chart.clientWidth) return;
     const width = chart.clientWidth;
     const height = chart.clientHeight;
     const ratio = window.devicePixelRatio || 1;
-    chart.width = Math.round(width * ratio);
-    chart.height = Math.round(height * ratio);
+    const pixelWidth = Math.round(width * ratio);
+    const pixelHeight = Math.round(height * ratio);
+    if (chart.width !== pixelWidth) chart.width = pixelWidth;
+    if (chart.height !== pixelHeight) chart.height = pixelHeight;
     const ctx = context;
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    ctx.clearRect(0, 0, width, height);
+    ctx.lineWidth = 1;
     const term = projection.length - 1;
-    const maximum = Math.max(1, ...projection.flatMap(point => [point.invested, point.balance]));
-    const unit = 10 ** Math.floor(Math.log10(maximum / 3));
-    const step = [1, 2, 2.5, 5, 10].map(value => value * unit).find(value => value >= maximum / 3);
     const label = value => 'R$ ' + compact.format(value);
     ctx.font = '12px Quark Instrument Sans, Instrument Sans, Arial, sans-serif';
-    const left = Math.ceil(ctx.measureText(label(step * 3)).width) + 10;
+    const left = Math.ceil(ctx.measureText(label(chartStep * 3)).width) + 10;
     const right = width - 18;
     const top = 12;
     const bottom = height - 26;
-    const x = year => left + year / term * (right - left);
-    const y = value => bottom - value / (step * 3) * (bottom - top);
+    const x = fraction => left + fraction * (right - left);
+    const y = fraction => bottom - fraction * (bottom - top);
 
     ctx.strokeStyle = '#262b2d1c';
     ctx.fillStyle = '#485054';
     ctx.textBaseline = 'middle';
     ctx.textAlign = 'right';
     for (let tick = 0; tick <= 3; tick++) {
-      const position = y(step * tick);
+      const position = y(tick / 3);
       ctx.beginPath();
       ctx.moveTo(left, position);
       ctx.lineTo(right, position);
       ctx.stroke();
-      ctx.fillText(label(step * tick), left - 8, position);
+      ctx.fillText(label(chartStep * tick), left - 8, position);
     }
     const divisions = Math.min(term, width < 360 ? 3 : 5);
     ctx.textAlign = 'center';
     for (let index = 0; index <= divisions; index++) {
       const year = Math.round(index * term / divisions);
-      ctx.fillText(year === 0 ? 'Início' : year + 'a', x(year), bottom + 15);
+      ctx.fillText(year === 0 ? 'Início' : year + 'a', x(year / term), bottom + 15);
     }
     function trace(key) {
-      ctx.moveTo(x(0), y(projection[0][key]));
-      for (const point of projection.slice(1)) ctx.lineTo(x(point.year), y(point[key]));
+      ctx.moveTo(left, y(displayedLines[0][key]));
+      const last = displayedLines.length - 1;
+      for (let index = 1; index <= last; index++) {
+        ctx.lineTo(x(index / last), y(displayedLines[index][key]));
+      }
     }
     const gradient = ctx.createLinearGradient(0, top, 0, bottom);
     gradient.addColorStop(0, '#661d2626');
