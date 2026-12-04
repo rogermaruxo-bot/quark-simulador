@@ -53,19 +53,19 @@
   .button { min-height: 3rem; padding-inline: 1.5rem; color: var(--paper); background: var(--wine); }
   .button:hover { background: var(--wine-hover); }
 
-  .hero { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr); gap: 1.1rem clamp(2rem, 4vw, 4rem); align-items: start; padding-block: clamp(2.55rem, 4.85vw, 5.2rem) clamp(1.8rem, 3.15vw, 3.1rem); }
+  .hero { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr); gap: 1.1rem clamp(2rem, 4vw, 4rem); align-items: start; padding-block: clamp(2.55rem, 4.85vw, 5.2rem) clamp(2rem, 3.65vw, 3.75rem); }
   .eyebrow { color: var(--wine); font-size: .75rem; font-weight: 600; letter-spacing: .075em; line-height: 1.5; }
   h1 { margin-top: .72rem; font-size: clamp(2.68rem, 4.24vw, 4.65rem); line-height: 1.08; font-weight: 400; letter-spacing: -.0475em; }
   .hero-copy { margin-top: .3rem; max-width: 24rem; padding-top: .85rem; border-top: 1px solid var(--rule); color: var(--muted); font-size: clamp(1rem, 1.39vw, 1.25rem); line-height: 1.45; }
   #simulador { scroll-margin-top: 6.3rem; }
-  .simulator { display: grid; grid-template-columns: minmax(16rem, .73fr) minmax(0, 1.27fr); align-items: stretch; gap: clamp(1.7rem, 3.65vw, 4rem); padding-top: clamp(1.7rem, 2.6vw, 2.9rem); border-top: 1px solid var(--rule); }
+  .simulator { display: grid; grid-template-columns: minmax(16rem, .73fr) minmax(0, 1.27fr); align-items: stretch; gap: clamp(2rem, 4.4vw, 4.75rem); padding-top: clamp(1.85rem, 3.15vw, 3.45rem); border-top: 1px solid var(--rule); }
   .parameters, .results { min-width: 0; }
   .parameters { padding-right: clamp(1.25rem, 3vw, 3.1rem); border-right: 1px solid var(--rule); }
-  .parameters h2 { font-size: clamp(1.35rem, 1.9vw, 1.75rem); font-weight: 500; letter-spacing: -.03em; line-height: 1.2; margin-bottom: 1.45rem; }
-  .fields { display: grid; gap: 1.12rem; }
+  .parameters h2 { font-size: clamp(1.35rem, 1.9vw, 1.75rem); font-weight: 400; letter-spacing: -.03em; line-height: 1.2; margin-bottom: 1.75rem; }
+  .fields { display: grid; gap: clamp(1.3rem, 2.15vw, 1.95rem); }
   .field { min-width: 0; }
-  .field label { display: block; font-size: .875rem; font-weight: 600; margin-bottom: .22rem; }
-  .field-box { display: flex; align-items: center; gap: .55rem; min-height: 2.65rem; padding: 0 .2rem; border-bottom: 1px solid var(--rule); transition: border-color .16s ease; }
+  .field label { display: block; font-size: .875rem; font-weight: 500; margin-bottom: .32rem; }
+  .field-box { display: flex; align-items: center; gap: .55rem; min-height: 2.8rem; padding: 0 .2rem; border-bottom: 1px solid var(--rule); transition: border-color .16s ease; }
   .field-box:focus-within { border-color: var(--wine); box-shadow: 0 1px 0 var(--wine); }
   .field-box:has([aria-invalid=true]) { border-color: #9a3446; }
   .field-box input { width: 100%; min-width: 0; padding: .42rem 0; border: 0; outline: none; background: transparent; font-size: 1.0625rem; font-weight: 400; font-variant-numeric: tabular-nums; }
@@ -81,21 +81,21 @@
   .presets [aria-pressed=true] { color: var(--paper); background: var(--wine); border-color: var(--wine); font-weight: 500; }
   .presets [aria-pressed=true]:hover { color: var(--paper); background: var(--wine-hover); }
 
-  .result-summary { padding: clamp(1.25rem, 2.45vw, 2.35rem); color: var(--paper); background: linear-gradient(112deg, #46141c 0%, #41151c 60%, #611e28 100%); border-radius: .5rem; }
+  .result-summary { padding: clamp(1.5rem, 2.55vw, 2.6rem); color: var(--paper); background: linear-gradient(112deg, #46141c 0%, #41151c 60%, #611e28 100%); border-radius: .5rem; }
   .results-title { color: var(--paper); }
-  .result-amount { margin-top: .35rem; font-size: clamp(2.05rem, 4.24vw, 4.35rem); line-height: 1.08; font-weight: 400; letter-spacing: -.0475em; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  .result-amount { margin-top: .35rem; font-size: clamp(2.05rem, 3.95vw, 4.15rem); line-height: 1.08; font-weight: 400; letter-spacing: -.0475em; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
   .result-amount.compact { font-size: clamp(1.65rem, 3.05vw, 3.25rem); }
   .result-horizon { margin-top: .28rem; color: #ead9d4; font-size: .875rem; }
-  .breakdown { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .6rem 1.2rem; border-top: 1px solid #f4eee642; margin-top: 1rem; padding-top: .78rem; }
-  .breakdown dt { color: #f1e2dd; font-size: .8125rem; }
-  .breakdown dd { font-size: clamp(.98rem, 1.65vw, 1.45rem); font-weight: 500; line-height: 1.35; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
-  .projection { margin-top: 1.15rem; }
-  .projection figcaption { font-size: 1.05rem; font-weight: 500; letter-spacing: -.012em; }
+  .breakdown { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .75rem 1.5rem; margin-top: 1.25rem; padding: 0 clamp(.15rem, 1.5vw, 1.3rem) 1.15rem; border-bottom: 1px solid var(--rule); }
+  .breakdown dt { color: var(--muted); font-size: .8125rem; }
+  .breakdown dd { font-size: clamp(1rem, 1.65vw, 1.45rem); font-weight: 400; line-height: 1.35; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  .projection { margin-top: clamp(1.45rem, 2.8vw, 2.45rem); }
+  .projection figcaption { font-size: 1.0625rem; font-weight: 400; letter-spacing: -.012em; }
   .chart-key { display: flex; flex-wrap: wrap; gap: .3rem 1rem; margin-block: .27rem .48rem; color: var(--muted); font-size: .8125rem; }
   .chart-key span { white-space: nowrap; }
   .legend-line { display: inline-block; width: .85rem; margin-right: .4rem; translate: 0 -.2em; border-top: 2px solid var(--wine); }
   .legend-contributed { border-color: #856c65; border-top-style: dashed; }
-  #chart { display: block; width: 100%; height: 10.85rem; }
+  #chart { display: block; width: 100%; height: clamp(10.85rem, 17vw, 13.5rem); }
   .projection-data { border-bottom: 1px solid var(--rule); }
   .projection-data summary, .method summary { color: var(--wine); width: fit-content; padding-block: .48rem; font-size: .875rem; font-weight: 600; }
   .table-scroll { margin: .15rem 0 .65rem; max-height: 14rem; overflow: auto; border: 1px solid var(--rule); border-radius: .3rem; }
@@ -109,7 +109,6 @@
   .method p { max-width: 46rem; padding-top: .15rem; }
   .contact { display: flex; align-items: center; justify-content: space-between; gap: 1.2rem 2rem; margin-top: clamp(2rem, 5vw, 3.75rem); padding-block: clamp(1.5rem, 3vw, 2.75rem); border-top: 1px solid var(--rule); }
   .contact h2 { font-size: clamp(1.45rem, 2.5vw, 2.2rem); font-weight: 400; letter-spacing: -.038em; line-height: 1.14; }
-  .contact p { margin-top: .42rem; color: var(--muted); }
   .footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .6rem 1.25rem; padding-block: 1.2rem 1.45rem; border-top: 1px solid var(--rule); color: var(--muted); font-size: .8125rem; }
   .footer nav { display: flex; flex-wrap: wrap; gap: .45rem 1.2rem; }
   .footer a { text-decoration: none; }
@@ -125,10 +124,10 @@
     .nav-shell { padding-left: .75rem; }
     .site-link { min-height: 2.55rem; padding-inline: .87rem; }
     .hero { padding-top: 2.3rem; }
-    .simulator { grid-template-columns: 1fr; gap: 1.45rem; }
+    .simulator { grid-template-columns: 1fr; gap: 1.85rem; }
     .parameters { padding-right: 0; border-right: 0; }
-    .parameters h2 { margin-bottom: 1rem; }
-    .fields { grid-template-columns: repeat(2, minmax(0,1fr)); gap: .9rem .9rem; }
+    .parameters h2 { margin-bottom: 1.15rem; }
+    .fields { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1.3rem .9rem; }
     .presets button { padding-inline: .5rem; }
     .contact { align-items: flex-start; flex-direction: column; }
   }
@@ -158,7 +157,7 @@
         <p class="eyebrow">SIMULADOR DE INVESTIMENTOS</p>
         <h1 id="titulo">Até onde seu patrimônio<br class="wide-break"> pode chegar?</h1>
       </div>
-      <p class="hero-copy">Explore o efeito do tempo, dos aportes e da taxa de retorno sobre seus investimentos.</p>
+      <p class="hero-copy">Veja como seus aportes podem evoluir com o tempo.</p>
     </section>
     <section id="simulador" aria-label="Simulador de investimentos">
       <div class="simulator">
@@ -188,21 +187,21 @@
             <div class="field">
               <label for="rate">Taxa anual estimada</label>
               <div class="field-box"><input id="rate" name="rate" inputmode="decimal" value="10" maxlength="8" required aria-describedby="rate-hint rate-error"><span aria-hidden="true">% a.a.</span></div>
-              <small id="rate-hint" class="field-hint">Taxa hipotética. Você pode editar.</small>
+              <small id="rate-hint" class="field-hint">Taxa hipotética.</small>
               <small id="rate-error" class="field-error" hidden>Informe uma taxa de −50% a 30% ao ano.</small>
             </div>
           </div>
         </form>
         <div class="results" aria-labelledby="result-heading">
           <div class="result-summary">
-          <h2 class="eyebrow results-title" id="result-heading">SALDO BRUTO PROJETADO</h2>
-          <p class="result-amount" id="balance">–</p>
-          <p class="result-horizon" id="horizon">ao fim de 10 anos</p>
+            <h2 class="eyebrow results-title" id="result-heading">SALDO BRUTO PROJETADO</h2>
+            <p class="result-amount" id="balance">–</p>
+            <p class="result-horizon" id="horizon">ao fim de 10 anos</p>
+          </div>
           <dl class="breakdown">
             <div><dt>Total aportado</dt><dd id="invested">–</dd></div>
             <div><dt id="gain-label">Rendimento estimado</dt><dd id="earnings">–</dd></div>
           </dl>
-          </div>
           <figure class="projection" aria-labelledby="chart-title">
             <figcaption id="chart-title">Evolução do patrimônio</figcaption>
             <div class="chart-key" aria-hidden="true"><span><i class="legend-line"></i>Saldo projetado</span><span><i class="legend-line legend-contributed"></i>Total aportado</span></div>
@@ -222,16 +221,15 @@
           <noscript><p>Ative o JavaScript para usar o simulador.</p></noscript>
         </div>
       </div>
-      <p class="notice">Projeção bruta e ilustrativa. Não considera impostos, custos nem inflação.</p>
+      <p class="notice">Projeção ilustrativa, sem impostos, custos ou inflação.</p>
       <details class="method">
-        <summary>Premissas da simulação</summary>
-        <p>Juros compostos com taxa constante, convertida de anual para mensal. Os aportes entram no fim de cada mês. Os valores são brutos, sem impostos, custos ou inflação. A projeção é ilustrativa e não garante retorno futuro.</p>
+        <summary>Como calculamos</summary>
+        <p>Aplicamos juros compostos com uma taxa anual constante, convertida para mensal. Os aportes entram no fim de cada mês. A projeção não garante retorno futuro.</p>
       </details>
     </section>
     <section class="contact" aria-labelledby="assessoria">
       <div>
         <h2 id="assessoria">Quer conversar sobre seu cenário?</h2>
-        <p>Um assessor da Quark pode ajudar você a avaliar seus objetivos e prazos.</p>
       </div>
       <a class="button" href="https://wa.me/551147700205?text=Ol%C3%A1%21%20Vim%20pelo%20simulador%20de%20investimentos%20e%20gostaria%20de%20falar%20com%20um%20assessor." target="_blank" rel="noopener noreferrer">Falar com um assessor</a>
     </section>
