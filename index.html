@@ -68,9 +68,8 @@
   h1 { margin-top: .72rem; font-size: clamp(2.68rem, 4.24vw, 4.65rem); line-height: 1.08; font-weight: 400; letter-spacing: -.0475em; }
   .hero-copy { margin-top: .3rem; max-width: 24rem; padding-top: .85rem; border-top: 1px solid var(--rule); color: var(--muted); font-size: clamp(1rem, 1.39vw, 1.25rem); line-height: 1.45; }
   #simulador { scroll-margin-top: calc(var(--header-top) + var(--header-height) + 1rem); }
-  .simulator { display: grid; grid-template-columns: minmax(16rem, .73fr) minmax(0, 1.27fr); align-items: stretch; gap: clamp(2rem, 4.4vw, 4.75rem); padding-top: clamp(1.85rem, 3.15vw, 3.45rem); border-top: 1px solid var(--rule); }
+  .simulator { display: grid; grid-template-columns: minmax(16rem, .68fr) minmax(0, 1.32fr); align-items: stretch; gap: clamp(2rem, 4.4vw, 4.75rem); padding-top: clamp(1.85rem, 3.15vw, 3.45rem); }
   .parameters, .results { min-width: 0; }
-  .parameters { padding-right: clamp(1.25rem, 3vw, 3.1rem); border-right: 1px solid var(--rule); }
   .parameters h2 { font-size: clamp(1.35rem, 1.9vw, 1.75rem); font-weight: 400; letter-spacing: -.03em; line-height: 1.2; margin-bottom: 1.75rem; }
   .fields { display: grid; gap: clamp(1.3rem, 2.15vw, 1.95rem); }
   .field { min-width: 0; }
@@ -101,20 +100,20 @@
 
   .result-summary { padding: clamp(1.5rem, 2.55vw, 2.6rem); color: var(--paper); background: linear-gradient(112deg, #46141c 0%, #41151c 60%, #611e28 100%); border-radius: .5rem; }
   .results-title { color: var(--paper); }
-  .result-amount { margin-top: .35rem; font-size: clamp(2.05rem, 3.95vw, 4.15rem); line-height: 1.08; font-weight: 400; letter-spacing: -.0475em; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  .result-amount { margin-top: .43rem; font-size: clamp(2.05rem, 3.95vw, 4.15rem); line-height: 1.08; font-weight: 400; letter-spacing: -.0475em; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
   .result-amount.compact { font-size: clamp(1.65rem, 3.05vw, 3.25rem); }
   .result-horizon { margin-top: .28rem; color: #ead9d4; font-size: .875rem; }
-  .breakdown { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .75rem 1.5rem; margin-top: 1.25rem; padding: 0 clamp(.15rem, 1.5vw, 1.3rem) 1.15rem; border-bottom: 1px solid var(--rule); }
+  .breakdown { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .75rem 1.5rem; margin-top: clamp(1.15rem, 2.15vw, 1.75rem); padding-inline: clamp(.15rem, 1.5vw, 1.3rem); }
   .breakdown dt { color: var(--muted); font-size: .8125rem; }
   .breakdown dd { font-size: clamp(1rem, 1.65vw, 1.45rem); font-weight: 400; line-height: 1.35; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
-  .projection { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; column-gap: .85rem; margin-top: clamp(1.45rem, 2.8vw, 2.45rem); }
+  .projection { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; column-gap: .85rem; margin-top: clamp(1.7rem, 3.1vw, 2.8rem); }
   .projection figcaption { font-size: 1.0625rem; font-weight: 400; letter-spacing: -.012em; }
-  .chart-key { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: .3rem 1rem; margin-block: .27rem .48rem; color: var(--muted); font-size: .8125rem; }
+  .chart-key { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: .3rem 1rem; margin-block: .2rem .53rem; color: var(--muted); font-size: .8125rem; }
   .chart-key span { white-space: nowrap; }
   .legend-line { display: inline-block; width: .85rem; margin-right: .4rem; translate: 0 -.2em; border-top: 2px solid var(--wine); }
   .legend-contributed { border-color: #856c65; border-top-style: dashed; }
   #chart { grid-column: 1 / -1; display: block; width: 100%; height: clamp(10.85rem, 17vw, 13.5rem); }
-  .projection-data { grid-column: 1 / -1; margin-top: .95rem; border-bottom: 1px solid var(--rule); }
+  .projection-data { grid-column: 1 / -1; margin-top: 1.12rem; }
   .projection-data summary, .method summary { color: var(--wine); width: fit-content; padding-block: .48rem; font-size: .875rem; font-weight: 600; }
   .table-scroll { margin: .15rem 0 .65rem; max-height: 14rem; overflow: auto; border: 1px solid var(--rule); border-radius: .3rem; }
   table { width: 100%; border-collapse: collapse; color: var(--ink); background: var(--paper); font-size: .875rem; font-variant-numeric: tabular-nums; }
@@ -161,6 +160,10 @@
       --header-button-font: clamp(.75rem, 3.33vw, 1rem);
     }
   }
+  /* A assinatura colorida ocupa 108 px de um quadro SVG de 138 px. */
+  @media (max-width: 599px), (min-width: 1001px) {
+    .brand img { width: calc(var(--header-logo) * 138 / 108); max-width: none; margin-inline-start: calc(var(--header-logo) * -14.644 / 108); }
+  }
   @media (max-width: 52rem) {
     .hero { grid-template-columns: 1fr; gap: .85rem; }
     .wide-break { display: none; }
@@ -169,7 +172,6 @@
   @media (max-width: 44rem) {
     .hero { padding-top: 2.3rem; }
     .simulator { grid-template-columns: 1fr; gap: 1.85rem; }
-    .parameters { padding-right: 0; border-right: 0; }
     .parameters h2 { margin-bottom: 1.15rem; }
     .fields { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1.3rem .9rem; }
     .presets button { padding-inline: .5rem; }
@@ -181,16 +183,16 @@
     .result-summary { padding-inline: 1.1rem; }
   }
   @media (min-width: 52.0625rem) {
-    .hero { padding-block: clamp(1.3rem, 3.8vh, 3.9rem) clamp(1.05rem, 2.8vh, 2.8rem); }
+    .hero { padding-block: clamp(1.25rem, 3.1vh, 3.9rem) clamp(.7rem, 2vh, 2.7rem); }
     h1 { font-size: clamp(2.55rem, min(4.24vw, 6.6vh), 4.65rem); }
-    .simulator { padding-top: clamp(1.15rem, 3vh, 2.6rem); }
+    .simulator { padding-top: clamp(1.1rem, 2.45vh, 2.6rem); }
     .parameters h2 { margin-bottom: clamp(1rem, 2.4vh, 1.55rem); }
     .fields { grid-template-columns: repeat(2, minmax(0,1fr)); gap: clamp(.9rem, 2.2vh, 1.35rem) clamp(1rem, 2.3vw, 1.85rem); }
-    .result-summary { padding-block: clamp(.95rem, 2.15vh, 2rem); }
+    .result-summary { padding-block: clamp(1.05rem, 2.5vh, 2.15rem); }
     .result-amount:not(.compact) { font-size: clamp(2rem, min(3.95vw, 6.25vh), 4.15rem); }
-    .breakdown { margin-top: clamp(.75rem, 1.55vh, 1.2rem); padding-bottom: clamp(.55rem, 1.1vh, 1rem); }
-    .projection { margin-top: clamp(.95rem, 1.8vh, 1.6rem); }
-    #chart { height: clamp(8.25rem, 19vh, 13.5rem); }
+    .breakdown { margin-top: clamp(1rem, 2.3vh, 1.45rem); }
+    .projection { margin-top: clamp(1.25rem, 2.8vh, 2rem); }
+    #chart { height: clamp(8.65rem, 20vh, 13.85rem); }
   }
   @media (max-width: 38rem) {
     .projection { grid-template-columns: 1fr; }
@@ -432,7 +434,7 @@
     const x = year => left + year / term * (right - left);
     const y = value => bottom - value / (step * 3) * (bottom - top);
 
-    ctx.strokeStyle = '#d2c9c3';
+    ctx.strokeStyle = '#262b2d1c';
     ctx.fillStyle = '#485054';
     ctx.textBaseline = 'middle';
     ctx.textAlign = 'right';
