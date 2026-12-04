@@ -82,16 +82,7 @@
   .field-box:has([aria-invalid=true]) { border-color: #9a3446; }
   .field-box input { width: 100%; min-width: 0; padding: .42rem 0; border: 0; outline: none; background: transparent; font-size: 1.0625rem; font-weight: 400; font-variant-numeric: tabular-nums; }
   .field-box span { flex: none; color: var(--muted); font-size: .875rem; }
-  .field-box input[type=number] { appearance: textfield; }
-  .field-box input::-webkit-inner-spin-button, .field-box input::-webkit-outer-spin-button { appearance: none; }
-  .field-box:has(.field-stepper) { column-gap: .4rem; }
-  .field-stepper { display: grid; justify-items: center; flex: none; width: 1.5rem; margin-inline-start: -.12rem; color: var(--wine); }
-  .field-stepper button { display: grid; place-items: center; width: 1.5rem; height: 1.5rem; padding: 0; border: 0; border-radius: .25rem; background: transparent; }
-  .field-stepper button:not(:disabled):hover { background: #ece3d9; }
-  .field-stepper button:focus-visible { outline-offset: 1px; }
-  .field-stepper button:disabled { opacity: .35; cursor: default; }
-  .field-stepper button::before { content: ''; width: .42rem; height: .42rem; border: solid currentColor; border-width: 1.4px 0 0 1.4px; transform: translateY(.34rem) rotate(45deg); }
-  .field-stepper button[data-increment='-1']::before { transform: translateY(-.34rem) rotate(225deg); }
+  .field-box input[readonly] { cursor: default; }
   .field-hint, .field-error { display: block; margin-top: .36rem; font-size: .8125rem; }
   .field-hint { margin-top: .5rem; color: var(--muted); }
   .field-error { color: #8a293b; }
@@ -100,6 +91,11 @@
   .presets button:hover { color: var(--wine); border-color: var(--wine); }
   .presets [aria-pressed=true] { color: var(--paper); background: var(--wine); border-color: var(--wine); font-weight: 500; }
   .presets [aria-pressed=true]:hover { color: var(--paper); background: var(--wine-hover); }
+  .product-picker { margin-top: 1.15rem; }
+  .product-picker h3 { margin: 0; font-size: .875rem; font-weight: 500; }
+  .product-picker .presets { margin-top: .55rem; }
+  .projection-notes .notice + .notice { margin-top: .4rem; }
+  .projection-notes a { color: var(--wine); text-underline-offset: .15em; }
 
   .result-summary { display: flex; flex-direction: column; justify-content: center; container-type: inline-size; min-width: 0; padding: clamp(1.5rem, 2.55vw, 2.6rem); color: var(--paper); background: linear-gradient(112deg, rgb(70 20 28 / 92%) 0%, rgb(65 21 28 / 92%) 60%, rgb(102 31 42 / 92%) 100%); border-radius: .875rem; }
   .result-content { display: grid; align-items: center; gap: 1.25rem clamp(1.25rem, 4cqi, 2.5rem); }
@@ -230,46 +226,46 @@
               <div class="fields">
                 <div class="field">
                   <label for="initial">Valor inicial</label>
-                  <div class="field-box"><span aria-hidden="true">R$</span><input id="initial" name="initial" inputmode="decimal" value="300.000" maxlength="19" required aria-describedby="initial-error"></div>
-                  <small id="initial-error" class="field-error" hidden>Informe um valor de R$ 0 a R$ 100 milhões.</small>
+                  <div class="field-box"><span aria-hidden="true">R$</span><input id="initial" name="initial" inputmode="decimal" value="300.000" maxlength="19" readonly required aria-describedby="initial-error"></div>
+                  <small id="initial-error" class="field-error" hidden>Informe um valor de R$ 5 mil a R$ 100 milhões.</small>
                 </div>
                 <div class="field">
                   <label for="contribution">Aporte mensal</label>
-                  <div class="field-box"><span aria-hidden="true">R$</span><input id="contribution" name="contribution" inputmode="decimal" value="2.000" maxlength="19" required aria-describedby="contribution-error"></div>
-                  <small id="contribution-error" class="field-error" hidden>Informe um valor de R$ 0 a R$ 10 milhões.</small>
+                  <div class="field-box"><span aria-hidden="true">R$</span><input id="contribution" name="contribution" inputmode="decimal" value="0" maxlength="19" readonly required aria-describedby="contribution-error"></div>
+                  <small id="contribution-error" class="field-error" hidden>Informe R$ 0 ou um aporte de R$ 1 mil a R$ 10 milhões.</small>
                 </div>
                 <div class="field">
                   <label for="term">Prazo</label>
-                  <div class="field-box">
-                    <input id="term" name="term" type="number" inputmode="numeric" min="1" max="40" step="1" value="10" required aria-describedby="term-error"><span aria-hidden="true">anos</span>
-                    <div class="field-stepper" role="group" aria-label="Ajustar prazo">
-                      <button type="button" data-step-field="term" data-increment="1" aria-label="Aumentar prazo" aria-controls="term"></button>
-                      <button type="button" data-step-field="term" data-increment="-1" aria-label="Diminuir prazo" aria-controls="term"></button>
-                    </div>
-                  </div>
-                  <small id="term-error" class="field-error" hidden>Informe um número inteiro de 1 a 40 anos.</small>
+                  <div class="field-box"><input id="term" name="term" value="12 meses" readonly></div>
                 </div>
                 <div class="field">
-                  <label for="rate">Taxa anual estimada</label>
-                  <div class="field-box">
-                    <input id="rate" name="rate" inputmode="decimal" role="spinbutton" aria-valuemin="-50" aria-valuemax="30" aria-valuenow="10" value="10" maxlength="8" required aria-describedby="rate-hint rate-error"><span aria-hidden="true">% a.a.</span>
-                    <div class="field-stepper" role="group" aria-label="Ajustar taxa anual">
-                      <button type="button" data-step-field="rate" data-increment="1" aria-label="Aumentar taxa anual" aria-controls="rate"></button>
-                      <button type="button" data-step-field="rate" data-increment="-1" aria-label="Diminuir taxa anual" aria-controls="rate"></button>
-                    </div>
-                  </div>
-                  <small id="rate-hint" class="field-hint">Taxa hipotética.</small>
-                  <small id="rate-error" class="field-error" hidden>Informe uma taxa de −50% a 30% ao ano.</small>
+                  <label for="rate" id="rate-label">Taxa do produto</label>
+                  <div class="field-box"><input id="rate" name="rate" value="110% do CDI" readonly aria-describedby="rate-hint"></div>
+                  <small id="rate-hint" class="field-hint">CDI de referência de 13,65% a.a.</small>
                 </div>
               </div>
-              <div class="presets" aria-label="Prazos rápidos" role="group">
-                <button type="button" data-years="5" aria-pressed="false">5 anos</button>
-                <button type="button" data-years="10" aria-pressed="true">10 anos</button>
-                <button type="button" data-years="20" aria-pressed="false">20 anos</button>
+              <div class="presets" aria-label="Período da simulação" role="group">
+                <button type="button" data-months="6" aria-pressed="false" hidden>6 meses</button>
+                <button type="button" data-months="12" aria-pressed="true">1 ano</button>
+                <button type="button" data-months="24" aria-pressed="false" hidden>2 anos</button>
+              </div>
+              <div class="product-picker">
+                <h3 id="product-label">Produtos Safra</h3>
+                <div class="presets" role="group" aria-labelledby="product-label">
+                  <button type="button" data-product="cdb" aria-pressed="true">CDB Safra</button>
+                  <button type="button" data-product="fund" aria-pressed="false">Fundo de IA</button>
+                </div>
               </div>
             </form>
             <aside class="projection-notes" aria-label="Premissas da projeção">
-              <p class="notice">Projeção ilustrativa, sem impostos, custos ou inflação.</p>
+              <div id="cdb-notes">
+                <p class="notice">Aplicação única de R$ 300 mil, com resgate no vencimento. Campanha para novos clientes elegíveis. <a href="https://www.safra.com.br/lp/cdb-novas-contas.htm" target="_blank" rel="noopener noreferrer">Condições do Safra</a>.</p>
+                <p class="notice">Simulação antes de impostos, com CDI constante. <a href="https://www3.bcb.gov.br/sgspub/consultarvalores/consultarValoresSeries.do?method=consultarSeries&amp;series=4389" target="_blank" rel="noopener noreferrer">CDI de 03/12/2026</a>. Confirme a vigência com a Quark.</p>
+              </div>
+              <div id="fund-notes" hidden>
+                <p class="notice">Fundo Safra Inteligência Artificial. Aplicação inicial a partir de R$ 5 mil e movimentação mínima de R$ 1 mil. <a href="https://www.safra.com.br/investimentos/fundos-de-investimentos/safra-inteligencia-artificial.htm" target="_blank" rel="noopener noreferrer">Detalhes do fundo</a>.</p>
+                <p class="notice">Simulação pelos <a href="https://maisretorno.com/fundo/safra-inteligencia-artificial-fif-classe-fic-multi-rl?id=54401649000143%3Afi" target="_blank" rel="noopener noreferrer">retornos mensais históricos</a>, antes de impostos. Retorno passado não garante resultado futuro.</p>
+              </div>
             </aside>
           </div>
         </div>
@@ -279,7 +275,7 @@
               <div class="result-balance">
                 <h2 class="eyebrow results-title" id="result-heading">SALDO BRUTO PROJETADO</h2>
                 <p class="result-amount" id="balance">–</p>
-                <p class="result-horizon" id="horizon">ao fim de 10 anos</p>
+                <p class="result-horizon" id="horizon">ao fim de 12 meses</p>
               </div>
               <dl class="breakdown">
                 <div><dt>Total aportado</dt><dd id="invested">–</dd></div>
@@ -290,18 +286,18 @@
           <div class="results" role="region" aria-label="Detalhes da projeção">
             <figure class="projection" aria-labelledby="chart-title">
               <figcaption id="chart-title">Evolução do patrimônio</figcaption>
-              <div class="chart-key" aria-hidden="true"><span><i class="legend-line"></i>Saldo projetado</span><span><i class="legend-line legend-contributed"></i>Total aportado</span></div>
+              <div class="chart-key" aria-hidden="true"><span><i class="legend-line"></i><span id="balance-legend">Saldo projetado</span></span><span><i class="legend-line legend-contributed"></i>Total aportado</span></div>
               <canvas id="chart" role="img" aria-label="Gráfico da evolução do saldo projetado e do total aportado"></canvas>
             </figure>
             <p id="input-status" class="field-error" hidden>Os resultados exibem o último cenário válido. Revise os campos destacados.</p>
             <p id="result-status" class="sr-only" role="status"></p>
             <noscript><p>Ative o JavaScript para usar o simulador.</p></noscript>
             <details class="projection-data">
-              <summary>Ver valores por ano</summary>
-              <div class="table-scroll" tabindex="0" aria-label="Valores da projeção por ano">
-                <table aria-label="Evolução anual do investimento">
-                  <thead><tr><th scope="col">Ano</th><th scope="col">Aportado</th><th scope="col">Saldo projetado</th></tr></thead>
-                  <tbody id="annual-results"></tbody>
+              <summary>Ver valores por mês</summary>
+              <div class="table-scroll" tabindex="0" aria-label="Valores da simulação por mês">
+                <table aria-label="Evolução mensal do investimento">
+                  <thead><tr><th scope="col">Mês</th><th scope="col">Aportado</th><th scope="col">Saldo</th></tr></thead>
+                  <tbody id="monthly-results"></tbody>
                 </table>
               </div>
             </details>
@@ -313,7 +309,7 @@
       <div>
         <h2 id="assessoria">Quer conversar sobre seu cenário?</h2>
       </div>
-      <a class="button" href="https://wa.me/551147700205?text=Ol%C3%A1%21%20Vim%20pelo%20simulador%20de%20investimentos%20e%20gostaria%20de%20falar%20com%20um%20assessor." target="_blank" rel="noopener noreferrer">Falar com um assessor</a>
+      <a class="button" href="https://quark-investimentos.rogermaruxo.chatgpt.site/falar-com-um-assessor/" target="_blank" rel="noopener noreferrer">Falar com um assessor</a>
     </section>
   </main>
   <footer class="footer wrap">
@@ -331,22 +327,29 @@
   const investedOutput = document.getElementById('invested');
   const earningsOutput = document.getElementById('earnings');
   const gainLabel = document.getElementById('gain-label');
-  const presets = [...form.querySelectorAll('[data-years]')];
+  const presets = [...form.querySelectorAll('[data-months]')];
+  const productButtons = [...form.querySelectorAll('[data-product]')];
   const money = new Intl.NumberFormat('pt-BR', {style:'currency', currency:'BRL'});
   const compact = new Intl.NumberFormat('pt-BR', {notation:'compact', maximumFractionDigits:1});
   const decimal = new Intl.NumberFormat('pt-BR', {maximumFractionDigits:2});
   const fields = [
-    { key:'initial', min:0, max:100_000_000, currency:true },
-    { key:'contribution', min:0, max:10_000_000, currency:true },
-    { key:'term', min:1, max:40, integer:true },
-    { key:'rate', min:-50, max:30 }
+    { key:'initial', min:5_000, max:100_000_000 },
+    { key:'contribution', min:1_000, max:10_000_000, allowZero:true }
   ].map(field => ({ ...field, input:form.elements.namedItem(field.key), error:document.getElementById(field.key + '-error') }));
-  const stepperButtons = [...form.querySelectorAll('[data-step-field]')].map(button => ({
-    button,
-    field: fields.find(field => field.key === button.dataset.stepField),
-    increment: Number(button.dataset.increment)
-  }));
-  const rateField = fields.find(field => field.key === 'rate');
+  const cdi = 0.1365; // BCB SGS 4389, 03/12/2026.
+  const cdbDailyRate = 1.1 * Math.expm1(Math.log1p(cdi) / 252);
+  const cdbMonthlyRate = Math.expm1(21 * Math.log1p(cdbDailyRate));
+  const cdbAnnualRate = Math.expm1(252 * Math.log1p(cdbDailyRate));
+  // Monthly quota returns for fund 54.401.649/0001-43, Dec 2024 to Nov 2026.
+  const fundMonthlyReturns = [
+    .97, 1.13, -3.86, -6.85, 1.02, 10.01, 13.26, 4, 2.14, 13.96, 7.98, -2.27,
+    1.50, 5.94, 1.32, -2.87, 18.01, 16.72, 3.16, -5.52, 4.35, 5.38, -7.72, -11.77
+  ];
+  const historyLastMonth = Date.UTC(2026, 10, 1);
+  const monthFormat = new Intl.DateTimeFormat('pt-BR', {month:'short', year:'2-digit', timeZone:'UTC'});
+  let selectedProduct = 'cdb';
+  let fundMonths = 12;
+  let fundAmounts = {initial:300_000, contribution:2_000};
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const projectionMotionDuration = 340;
   let projection;
@@ -358,16 +361,15 @@
   let displayedAmounts;
 
   function readField(field) {
-    if (field.integer) return field.input.valueAsNumber;
     const value = field.input.value.trim().replace(/^R\$\s*/, '').replace(/^−/, '-');
-    if (field.currency && /^\d{1,3}(\.\d{3})+(,\d{1,2})?$/.test(value)) {
+    if (/^\d{1,3}(\.\d{3})+(,\d{1,2})?$/.test(value)) {
       return Number(value.replaceAll('.', '').replace(',', '.'));
     }
     return /^-?\d+([,.]\d{1,2})?$/.test(value) ? Number(value.replace(',', '.')) : NaN;
   }
 
   function valid(field, value) {
-    return Number.isFinite(value) && value >= field.min && value <= field.max && (!field.integer || Number.isInteger(value));
+    return Number.isFinite(value) && value <= field.max && (value >= field.min || (field.allowZero && value === 0));
   }
 
   function motionProgress(now, start) {
@@ -411,61 +413,88 @@
     amountAnimation = requestAnimationFrame(count);
   }
 
-  function render({ initial, contribution, term, rate }) {
-    const monthlyRate = Math.expm1(Math.log1p(rate / 100) / 12);
+  function historyMonth(monthOffset) {
+    const month = new Date(historyLastMonth);
+    month.setUTCMonth(month.getUTCMonth() + monthOffset);
+    return monthFormat.format(month).replace(/\.? de /g, '/');
+  }
+
+  function render({ initial, contribution }, monthlyRates, historical) {
+    const months = monthlyRates.length;
     let balance = initial;
     const previousProjection = projection;
-    projection = [{ year:0, balance, invested:initial }];
-    for (let year = 1; year <= term; year++) {
-      for (let month = 0; month < 12; month++) balance += balance * monthlyRate + contribution;
-      projection.push({ year, balance, invested:initial + contribution * year * 12 });
+    projection = [{ balance, invested:initial }];
+    for (const [index, rate] of monthlyRates.entries()) {
+      balance += balance * rate + contribution;
+      projection.push({ balance, invested:initial + contribution * (index + 1) });
     }
     const { invested } = projection.at(-1);
-    const period = term === 1 ? '1 ano' : term + ' anos';
+    const period = historical ? historyMonth(1 - months) + ' a ' + historyMonth(0) : 'ao fim de 12 meses';
     updateAmounts(previousProjection?.at(-1), balance, invested);
-    document.getElementById('horizon').textContent = 'ao fim de ' + period;
-    document.getElementById('annual-results').replaceChildren(...projection.map(point => {
+    document.getElementById('horizon').textContent = period;
+    document.getElementById('monthly-results').replaceChildren(...projection.map((point, index) => {
       const row = document.createElement('tr');
-      for (const value of [point.year, money.format(point.invested), money.format(point.balance)]) {
+      const month = index === 0 ? 'Início' : historical ? historyMonth(index - months) : index;
+      for (const value of [month, money.format(point.invested), money.format(point.balance)]) {
         row.insertCell().textContent = value;
       }
       return row;
     }));
-    chart.setAttribute('aria-label', 'Evolução do saldo e do total aportado em ' + period + '. Saldo final de ' + money.format(balance) + '.');
+    const description = (historical ? 'Saldo na simulação histórica ' : 'Saldo bruto projetado ') + period + ': ' + money.format(balance) + '.';
+    chart.setAttribute('aria-label', description + ' Gráfico do saldo e do total aportado.');
     updateChart(previousProjection);
     announcement = setTimeout(() => {
-      document.getElementById('result-status').textContent = 'Saldo bruto projetado de ' + money.format(balance) + ' ao fim de ' + period + '.';
+      document.getElementById('result-status').textContent = description;
     }, 450);
   }
 
   function update() {
+    const historical = selectedProduct === 'fund';
+    const months = historical ? fundMonths : 12;
+    const monthlyRates = historical ? fundMonthlyReturns.slice(-months).map(rate => rate / 100) : Array(months).fill(cdbMonthlyRate);
+    const fundReturn = historical ? (monthlyRates.reduce((factor, rate) => factor * (1 + rate), 1) - 1) * 100 : 0;
+    form.elements.term.value = months + ' meses';
+    form.elements.rate.value = historical ? decimal.format(fundReturn) + '%' : '110% do CDI';
+    for (const button of presets) {
+      const period = Number(button.dataset.months);
+      button.hidden = !historical && period !== 12;
+      button.setAttribute('aria-pressed', String(period === months));
+    }
+
     clearTimeout(announcement);
-    const values = {};
+    const amounts = { initial:300_000, contribution:0 };
     let acceptable = true;
     for (const field of fields) {
-      const value = readField(field);
-      const okay = valid(field, value);
+      const value = historical ? readField(field) : amounts[field.key];
+      const okay = !historical || valid(field, value);
       field.input.setAttribute('aria-invalid', String(!okay));
       field.error.hidden = okay;
-      values[field.key] = value;
+      amounts[field.key] = value;
       acceptable = acceptable && okay;
     }
-    for (const button of presets) {
-      button.setAttribute('aria-pressed', String(Number(button.dataset.years) === values.term));
-    }
-    for (const { button, field, increment } of stepperButtons) {
-      const value = values[field.key];
-      button.disabled = increment > 0 ? value >= field.max : value <= field.min;
-    }
-    if (valid(rateField, values.rate)) {
-      rateField.input.setAttribute('aria-valuenow', String(values.rate));
-      rateField.input.setAttribute('aria-valuetext', decimal.format(values.rate) + ' por cento ao ano');
-    } else {
-      rateField.input.removeAttribute('aria-valuenow');
-      rateField.input.removeAttribute('aria-valuetext');
-    }
     document.getElementById('input-status').hidden = acceptable;
-    if (acceptable) render(values);
+    if (!acceptable) return;
+    if (historical) fundAmounts = amounts;
+    render(amounts, monthlyRates, historical);
+  }
+
+  function selectProduct(product) {
+    selectedProduct = product;
+    const historical = product === 'fund';
+    for (const button of productButtons) {
+      button.setAttribute('aria-pressed', String(button.dataset.product === product));
+    }
+    for (const field of fields) {
+      field.input.readOnly = !historical;
+      field.input.value = decimal.format(historical ? fundAmounts[field.key] : field.key === 'initial' ? 300_000 : 0);
+    }
+    document.getElementById('cdb-notes').hidden = historical;
+    document.getElementById('fund-notes').hidden = !historical;
+    document.getElementById('rate-label').textContent = historical ? 'Rentabilidade histórica' : 'Taxa do produto';
+    document.getElementById('rate-hint').textContent = historical ? 'Variação da cota no período.' : '≈ ' + decimal.format(cdbAnnualRate * 100) + '% a.a. na simulação.';
+    document.getElementById('result-heading').textContent = historical ? 'SALDO NA SIMULAÇÃO HISTÓRICA' : 'SALDO BRUTO PROJETADO';
+    document.getElementById('balance-legend').textContent = historical ? 'Saldo histórico simulado' : 'Saldo projetado';
+    update();
   }
 
   function updateChart(previousProjection) {
@@ -504,7 +533,7 @@
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
     ctx.clearRect(0, 0, width, height);
     ctx.lineWidth = 1;
-    const term = projection.length - 1;
+    const months = projection.length - 1;
     const tickLabels = [0, 1, 2, 3].map(tick => 'R$ ' + compact.format(chartStep * tick));
     ctx.font = '12px Quark Instrument Sans, Instrument Sans, Arial, sans-serif';
     const labelWidth = Math.max(...tickLabels.map(label => ctx.measureText(label).width));
@@ -527,28 +556,28 @@
       ctx.stroke();
       ctx.fillText(tickLabels[tick], left - 8, position);
     }
-    const divisions = Math.min(term, width < 360 ? 3 : 5);
+    const divisions = width < 360 ? 3 : months === 12 || months === 24 ? 4 : 3;
     ctx.textAlign = 'center';
     for (let index = 0; index <= divisions; index++) {
-      const year = Math.round(index * term / divisions);
-      ctx.fillText(year === 0 ? 'Início' : year + 'a', x(year / term), bottom + 15);
+      const month = Math.round(index * months / divisions);
+      ctx.fillText(month === 0 ? 'Início' : month + 'm', x(month / months), bottom + 15);
     }
     if (chartProgress === 0) return;
     const ceiling = chartStep * 3;
-    const currentYear = chartProgress * term;
-    const completeYears = Math.floor(currentYear);
-    const partialYear = currentYear - completeYears;
+    const currentMonth = chartProgress * months;
+    const completeMonths = Math.floor(currentMonth);
+    const partialMonth = currentMonth - completeMonths;
     const endpoint = x(chartProgress);
 
     function trace(key) {
       ctx.moveTo(left, y(projection[0][key] / ceiling));
-      for (let year = 1; year <= completeYears; year++) {
-        ctx.lineTo(x(year / term), y(projection[year][key] / ceiling));
+      for (let month = 1; month <= completeMonths; month++) {
+        ctx.lineTo(x(month / months), y(projection[month][key] / ceiling));
       }
-      if (partialYear > 0) {
-        const from = projection[completeYears][key];
-        const to = projection[completeYears + 1][key];
-        ctx.lineTo(endpoint, y((from + (to - from) * partialYear) / ceiling));
+      if (partialMonth > 0) {
+        const from = projection[completeMonths][key];
+        const to = projection[completeMonths + 1][key];
+        ctx.lineTo(endpoint, y((from + (to - from) * partialMonth) / ceiling));
       }
     }
     const gradient = ctx.createLinearGradient(0, top, 0, bottom);
@@ -579,36 +608,24 @@
     ctx.setLineDash([]);
   }
 
-  function stepField(field, increment) {
-    const entered = readField(field);
-    const current = Number.isFinite(entered) ? entered : Number(field.input.defaultValue);
-    const target = Math.round((current + increment) * 100) / 100;
-    const value = Math.min(field.max, Math.max(field.min, target));
-    field.input.value = field.integer ? String(value) : decimal.format(value);
-    update();
-  }
-
-  for (const { button, field, increment } of stepperButtons) {
-    button.addEventListener('click', () => stepField(field, increment));
-  }
-  rateField.input.addEventListener('keydown', event => {
-    const increment = { ArrowUp: 1, ArrowDown: -1 }[event.key];
-    if (!increment || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-    event.preventDefault();
-    stepField(rateField, increment);
-  });
   form.addEventListener('submit', event => event.preventDefault());
   form.addEventListener('input', update);
   form.addEventListener('focusout', event => {
     const field = fields.find(item => item.input === event.target);
-    if (!field || field.integer) return;
+    if (!field || field.input.readOnly) return;
     const value = readField(field);
     if (valid(field, value)) field.input.value = decimal.format(value);
   });
   for (const button of presets) {
     button.addEventListener('click', () => {
-      form.elements.term.value = button.dataset.years;
+      if (selectedProduct !== 'fund') return;
+      fundMonths = Number(button.dataset.months);
       update();
+    });
+  }
+  for (const button of productButtons) {
+    button.addEventListener('click', () => {
+      if (button.dataset.product !== selectedProduct) selectProduct(button.dataset.product);
     });
   }
   const simulator = document.querySelector('.simulator');
@@ -627,7 +644,7 @@
 
   new ResizeObserver(drawChart).observe(chart);
   document.fonts.ready.then(drawChart);
-  update();
+  selectProduct(selectedProduct);
   centerColumns();
   const columnObserver = new ResizeObserver(centerColumns);
   columnObserver.observe(scenarioColumn);
