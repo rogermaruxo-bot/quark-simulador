@@ -73,7 +73,7 @@
   .field-hint, .field-error { display: block; margin-top: .36rem; font-size: .8125rem; }
   .field-hint { color: var(--muted); }
   .field-error { color: #8a293b; }
-  .presets { display: flex; flex-wrap: wrap; gap: .42rem; margin-top: .65rem; }
+  .presets { display: flex; flex-wrap: wrap; gap: .42rem; margin-top: 1rem; }
   .presets button { min-height: 2.1rem; padding: .22rem .72rem; border: 1px solid var(--rule); border-radius: 1.5rem; background: transparent; font-size: .875rem; }
   .presets button:hover { color: var(--wine); border-color: var(--wine); }
   .presets [aria-pressed=true] { color: var(--paper); background: var(--wine); border-color: var(--wine); font-weight: 500; }
@@ -87,14 +87,14 @@
   .breakdown { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .75rem 1.5rem; margin-top: 1.25rem; padding: 0 clamp(.15rem, 1.5vw, 1.3rem) 1.15rem; border-bottom: 1px solid var(--rule); }
   .breakdown dt { color: var(--muted); font-size: .8125rem; }
   .breakdown dd { font-size: clamp(1rem, 1.65vw, 1.45rem); font-weight: 400; line-height: 1.35; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
-  .projection { margin-top: clamp(1.45rem, 2.8vw, 2.45rem); }
+  .projection { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; column-gap: .85rem; margin-top: clamp(1.45rem, 2.8vw, 2.45rem); }
   .projection figcaption { font-size: 1.0625rem; font-weight: 400; letter-spacing: -.012em; }
-  .chart-key { display: flex; flex-wrap: wrap; gap: .3rem 1rem; margin-block: .27rem .48rem; color: var(--muted); font-size: .8125rem; }
+  .chart-key { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: .3rem 1rem; margin-block: .27rem .48rem; color: var(--muted); font-size: .8125rem; }
   .chart-key span { white-space: nowrap; }
   .legend-line { display: inline-block; width: .85rem; margin-right: .4rem; translate: 0 -.2em; border-top: 2px solid var(--wine); }
   .legend-contributed { border-color: #856c65; border-top-style: dashed; }
-  #chart { display: block; width: 100%; height: clamp(10.85rem, 17vw, 13.5rem); }
-  .projection-data { border-bottom: 1px solid var(--rule); }
+  #chart { grid-column: 1 / -1; display: block; width: 100%; height: clamp(10.85rem, 17vw, 13.5rem); }
+  .projection-data { grid-column: 1 / -1; margin-top: .95rem; border-bottom: 1px solid var(--rule); }
   .projection-data summary, .method summary { color: var(--wine); width: fit-content; padding-block: .48rem; font-size: .875rem; font-weight: 600; }
   .table-scroll { margin: .15rem 0 .65rem; max-height: 14rem; overflow: auto; border: 1px solid var(--rule); border-radius: .3rem; }
   table { width: 100%; border-collapse: collapse; color: var(--ink); background: var(--paper); font-size: .875rem; font-variant-numeric: tabular-nums; }
@@ -132,6 +132,21 @@
     h1 { font-size: clamp(2.3rem,10.4vw,2.8rem); }
     .fields { grid-template-columns: 1fr; }
     .result-summary { padding-inline: 1.1rem; }
+  }
+  @media (min-width: 52.0625rem) {
+    .hero { padding-block: clamp(1.3rem, 3.8vh, 3.9rem) clamp(1.05rem, 2.8vh, 2.8rem); }
+    h1 { font-size: clamp(2.55rem, min(4.24vw, 6.6vh), 4.65rem); }
+    .simulator { padding-top: clamp(1.15rem, 3vh, 2.6rem); }
+    .parameters h2 { margin-bottom: clamp(1rem, 2.4vh, 1.55rem); }
+    .fields { grid-template-columns: repeat(2, minmax(0,1fr)); gap: clamp(.9rem, 2.2vh, 1.35rem) clamp(1rem, 2.3vw, 1.85rem); }
+    .result-summary { padding-block: clamp(.95rem, 2.15vh, 2rem); }
+    .result-amount:not(.compact) { font-size: clamp(2rem, min(3.95vw, 6.25vh), 4.15rem); }
+    .breakdown { margin-top: clamp(.75rem, 1.55vh, 1.2rem); padding-bottom: clamp(.55rem, 1.1vh, 1rem); }
+    .projection { margin-top: clamp(.95rem, 1.8vh, 1.6rem); }
+    #chart { height: clamp(8.25rem, 19vh, 13.5rem); }
+  }
+  @media (max-width: 38rem) {
+    .projection { grid-template-columns: 1fr; }
   }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
@@ -175,11 +190,6 @@
               <label for="term">Prazo</label>
               <div class="field-box"><input id="term" name="term" type="number" inputmode="numeric" min="1" max="40" step="1" value="10" required aria-describedby="term-error"><span aria-hidden="true">anos</span></div>
               <small id="term-error" class="field-error" hidden>Informe um número inteiro de 1 a 40 anos.</small>
-              <div class="presets" aria-label="Prazos rápidos" role="group">
-                <button type="button" data-years="5" aria-pressed="false">5 anos</button>
-                <button type="button" data-years="10" aria-pressed="true">10 anos</button>
-                <button type="button" data-years="20" aria-pressed="false">20 anos</button>
-              </div>
             </div>
             <div class="field">
               <label for="rate">Taxa anual estimada</label>
@@ -187,6 +197,11 @@
               <small id="rate-hint" class="field-hint">Taxa hipotética.</small>
               <small id="rate-error" class="field-error" hidden>Informe uma taxa de −50% a 30% ao ano.</small>
             </div>
+          </div>
+          <div class="presets" aria-label="Prazos rápidos" role="group">
+            <button type="button" data-years="5" aria-pressed="false">5 anos</button>
+            <button type="button" data-years="10" aria-pressed="true">10 anos</button>
+            <button type="button" data-years="20" aria-pressed="false">20 anos</button>
           </div>
         </form>
         <div class="results" aria-labelledby="result-heading">
