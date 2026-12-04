@@ -42,8 +42,8 @@
   .sr-only, .skip-link:not(:focus) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .skip-link:focus { position: fixed; z-index: 4; inset: 1rem auto auto 1rem; padding: .75rem; background: var(--paper); }
 
-  .site-header { width: min(100% - 2 * clamp(1.15rem, 5.4vw, 5.125rem), 75rem); padding-top: 1.5rem; }
-  .nav-shell { display: flex; align-items: center; justify-content: space-between; min-height: 3.6rem; padding: .16rem .6rem .16rem .65rem; background: #faf5eecc; border: 1px solid #dfd0c4; border-radius: 2rem; backdrop-filter: blur(12px); }
+  .site-header { background: #faf5ee; }
+  .nav-shell { display: flex; align-items: center; justify-content: space-between; gap: .75rem; min-height: 3.6rem; padding-block: .16rem; }
   .brand { display: inline-flex; align-items: center; flex: none; }
   .brand img { width: 7.5rem; height: auto; }
   .site-link { display: inline-flex; align-items: center; justify-content: center; min-height: 2.65rem; padding: .5rem 1rem; border: 1px solid #ded0c6; border-radius: 2rem; color: var(--wine); font-size: .875rem; font-weight: 600; text-decoration: none; transition: background .16s ease, color .16s ease; }
@@ -70,6 +70,13 @@
   .field-box span { flex: none; color: var(--muted); font-size: .875rem; }
   .field-box input[type=number] { appearance: textfield; }
   .field-box input::-webkit-inner-spin-button, .field-box input::-webkit-outer-spin-button { appearance: none; }
+  .field-stepper { display: grid; justify-items: center; flex: none; width: 1.5rem; margin-left: .13rem; color: var(--wine); }
+  .field-stepper button { display: grid; place-items: center; width: 1.5rem; height: 1.5rem; padding: 0; border: 0; border-radius: .25rem; background: transparent; }
+  .field-stepper button:not(:disabled):hover { background: #ece3d9; }
+  .field-stepper button:focus-visible { outline-offset: 1px; }
+  .field-stepper button:disabled { opacity: .35; cursor: default; }
+  .field-stepper button::before { content: ''; width: .42rem; height: .42rem; border: solid currentColor; border-width: 1.4px 0 0 1.4px; transform: translateY(.12rem) rotate(45deg); }
+  .field-stepper button[data-increment='-1']::before { transform: translateY(-.12rem) rotate(225deg); }
   .field-hint, .field-error { display: block; margin-top: .36rem; font-size: .8125rem; }
   .field-hint { color: var(--muted); }
   .field-error { color: #8a293b; }
@@ -118,8 +125,6 @@
     .hero-copy { max-width: 30rem; margin-top: 0; padding-top: 0; border-top: 0; }
   }
   @media (max-width: 44rem) {
-    .site-header { padding-top: .9rem; }
-    .nav-shell { padding-left: .35rem; }
     .hero { padding-top: 2.3rem; }
     .simulator { grid-template-columns: 1fr; gap: 1.85rem; }
     .parameters { padding-right: 0; border-right: 0; }
@@ -155,8 +160,8 @@
 </head>
 <body>
   <a class="skip-link" href="#simulador">Ir para o simulador</a>
-  <header class="site-header wrap">
-    <nav class="nav-shell" aria-label="Quark Investimentos">
+  <header class="site-header">
+    <nav class="nav-shell wrap" aria-label="Quark Investimentos">
       <a class="brand" href="https://quark-investimentos.rogermaruxo.chatgpt.site/" aria-label="Site da Quark Investimentos">
         <img src="https://quark-investimentos.rogermaruxo.chatgpt.site/assets/fidelity/quark-tablet-oficial.svg" alt="Quark" width="138" height="55">
       </a>
@@ -188,12 +193,24 @@
             </div>
             <div class="field">
               <label for="term">Prazo</label>
-              <div class="field-box"><input id="term" name="term" type="number" inputmode="numeric" min="1" max="40" step="1" value="10" required aria-describedby="term-error"><span aria-hidden="true">anos</span></div>
+              <div class="field-box">
+                <input id="term" name="term" type="number" inputmode="numeric" min="1" max="40" step="1" value="10" required aria-describedby="term-error"><span aria-hidden="true">anos</span>
+                <div class="field-stepper" role="group" aria-label="Ajustar prazo">
+                  <button type="button" data-step-field="term" data-increment="1" aria-label="Aumentar prazo" aria-controls="term"></button>
+                  <button type="button" data-step-field="term" data-increment="-1" aria-label="Diminuir prazo" aria-controls="term"></button>
+                </div>
+              </div>
               <small id="term-error" class="field-error" hidden>Informe um número inteiro de 1 a 40 anos.</small>
             </div>
             <div class="field">
               <label for="rate">Taxa anual estimada</label>
-              <div class="field-box"><input id="rate" name="rate" inputmode="decimal" value="10" maxlength="8" required aria-describedby="rate-hint rate-error"><span aria-hidden="true">% a.a.</span></div>
+              <div class="field-box">
+                <input id="rate" name="rate" inputmode="decimal" role="spinbutton" aria-valuemin="-50" aria-valuemax="30" aria-valuenow="10" value="10" maxlength="8" required aria-describedby="rate-hint rate-error"><span aria-hidden="true">% a.a.</span>
+                <div class="field-stepper" role="group" aria-label="Ajustar taxa anual">
+                  <button type="button" data-step-field="rate" data-increment="1" aria-label="Aumentar taxa anual" aria-controls="rate"></button>
+                  <button type="button" data-step-field="rate" data-increment="-1" aria-label="Diminuir taxa anual" aria-controls="rate"></button>
+                </div>
+              </div>
               <small id="rate-hint" class="field-hint">Taxa hipotética.</small>
               <small id="rate-error" class="field-error" hidden>Informe uma taxa de −50% a 30% ao ano.</small>
             </div>
@@ -268,6 +285,12 @@
     { key:'term', min:1, max:40, integer:true },
     { key:'rate', min:-50, max:30 }
   ].map(field => ({ ...field, input:form.elements.namedItem(field.key), error:document.getElementById(field.key + '-error') }));
+  const stepperButtons = [...form.querySelectorAll('[data-step-field]')].map(button => ({
+    button,
+    field: fields.find(field => field.key === button.dataset.stepField),
+    increment: Number(button.dataset.increment)
+  }));
+  const rateField = fields.find(field => field.key === 'rate');
   let projection;
   let announcement;
 
@@ -329,6 +352,17 @@
     }
     for (const button of presets) {
       button.setAttribute('aria-pressed', String(Number(button.dataset.years) === values.term));
+    }
+    for (const { button, field, increment } of stepperButtons) {
+      const value = values[field.key];
+      button.disabled = increment > 0 ? value >= field.max : value <= field.min;
+    }
+    if (valid(rateField, values.rate)) {
+      rateField.input.setAttribute('aria-valuenow', String(values.rate));
+      rateField.input.setAttribute('aria-valuetext', decimal.format(values.rate) + ' por cento ao ano');
+    } else {
+      rateField.input.removeAttribute('aria-valuenow');
+      rateField.input.removeAttribute('aria-valuetext');
     }
     document.getElementById('input-status').hidden = acceptable;
     if (acceptable) render(values);
@@ -404,6 +438,24 @@
     ctx.setLineDash([]);
   }
 
+  function stepField(field, increment) {
+    const entered = readField(field);
+    const current = Number.isFinite(entered) ? entered : Number(field.input.defaultValue);
+    const target = Math.round((current + increment) * 100) / 100;
+    const value = Math.min(field.max, Math.max(field.min, target));
+    field.input.value = field.integer ? String(value) : decimal.format(value);
+    update();
+  }
+
+  for (const { button, field, increment } of stepperButtons) {
+    button.addEventListener('click', () => stepField(field, increment));
+  }
+  rateField.input.addEventListener('keydown', event => {
+    const increment = { ArrowUp: 1, ArrowDown: -1 }[event.key];
+    if (!increment || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    event.preventDefault();
+    stepField(rateField, increment);
+  });
   form.addEventListener('submit', event => event.preventDefault());
   form.addEventListener('input', update);
   form.addEventListener('focusout', event => {
