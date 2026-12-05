@@ -250,7 +250,7 @@
               <div class="fields">
                 <div class="field">
                   <label for="initial">Valor inicial</label>
-                  <div class="field-box"><span aria-hidden="true">R$</span><input id="initial" name="initial" inputmode="decimal" value="300.000" maxlength="19" required aria-describedby="initial-error"><span class="field-lock" aria-hidden="true"></span></div>
+                  <div class="field-box"><span aria-hidden="true">R$</span><input id="initial" name="initial" inputmode="decimal" value="500.000" maxlength="19" required aria-describedby="initial-error"><span class="field-lock" aria-hidden="true"></span></div>
                   <small id="initial-error" class="field-error" hidden>Informe de R$ 0 a R$ 100 milhões.</small>
                 </div>
                 <div class="field">
@@ -272,7 +272,7 @@
                   <small id="term-error" class="field-error" hidden>Informe de 1 a 40 anos.</small>
                 </div>
                 <div class="field">
-                  <label for="rate" id="rate-label">Taxa do produto</label>
+                  <label for="rate" id="rate-label">Taxa usada na simulação</label>
                   <div class="field-box"><input id="rate" name="rate" value="110% do CDI" readonly aria-describedby="rate-hint"><span class="field-lock" aria-hidden="true"></span></div>
                   <small id="rate-hint" class="field-hint">Consultando o CDI…</small>
                 </div>
@@ -299,10 +299,10 @@
           <div class="result-summary" role="region" aria-labelledby="result-heading">
             <div class="result-content">
               <div class="result-balance">
-                <h2 class="eyebrow results-title" id="result-heading">SALDO BRUTO PROJETADO</h2>
+                <h2 class="eyebrow results-title" id="result-heading">SALDO BRUTO ILUSTRATIVO</h2>
                 <p class="result-amount" id="balance">–</p>
                 <p class="result-horizon" id="horizon">Consultando o CDI…</p>
-                <p class="result-horizon" id="cdb-illustrative-note" hidden>Valores fora das condições da campanha.</p>
+                <p class="result-horizon" id="cdb-illustrative-note">Valores fora das condições da campanha.</p>
               </div>
               <dl class="breakdown">
                 <div><dt>Total aportado</dt><dd id="invested">–</dd></div>
@@ -402,10 +402,11 @@
   const historyLastMonth = Date.UTC(2026, 10, 1);
   const monthFormat = new Intl.DateTimeFormat('pt-BR', {month:'short', year:'2-digit', timeZone:'UTC'});
   const cdbOfferAmounts = {initial:300_000, contribution:0};
+  const defaultInitial = 500_000;
   const amountsByMode = {
-    reference: {initial:300_000, contribution:2_000},
-    cdb: cdbOfferAmounts,
-    fund: {initial:300_000, contribution:2_000}
+    reference: {initial:defaultInitial, contribution:2_000},
+    cdb: {initial:defaultInitial, contribution:0},
+    fund: {initial:defaultInitial, contribution:2_000}
   };
   let selectedProduct = form.dataset.mode;
   let referenceYears = 10;
