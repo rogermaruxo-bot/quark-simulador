@@ -152,6 +152,8 @@
   .contact { display: flex; align-items: center; justify-content: space-between; gap: 1.2rem 2rem; margin-top: clamp(1.15rem, 2vw, 2rem); padding-block: clamp(1.1rem, 2.15vw, 2rem); border-top: 1px solid var(--rule); }
   .contact h2 { font-size: clamp(1.45rem, 2.5vw, 2.2rem); font-weight: 400; letter-spacing: -.038em; line-height: 1.14; }
   .footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .6rem 1.25rem; padding-block: 1.2rem 1.45rem; border-top: 1px solid var(--rule); color: var(--muted); font-size: .8125rem; }
+  .footer-brand { flex: 0 0 100%; }
+  .footer-brand img { width: clamp(15rem, 24vw, 20rem); height: auto; translate: -5% 0; }
   .footer nav { display: flex; flex-wrap: wrap; gap: .45rem 1.2rem; }
   .footer a { text-decoration: none; }
   .footer a:hover { text-decoration: underline; text-underline-offset: .2em; }
@@ -229,7 +231,7 @@
       <a class="brand" href="https://quark-investimentos.rogermaruxo.chatgpt.site/" aria-label="Site da Quark Investimentos">
         <img src="https://quark-investimentos.rogermaruxo.chatgpt.site/assets/fidelity/quark-tablet-oficial.svg" alt="Quark" width="138" height="55">
       </a>
-      <a class="site-link" href="https://quark-investimentos.rogermaruxo.chatgpt.site/">Abrir site da Quark</a>
+      <a class="site-link" href="https://quark-investimentos.rogermaruxo.chatgpt.site/falar-com-um-assessor/" target="_blank" rel="noopener noreferrer">Falar com um assessor</a>
     </nav>
   </header>
   <main class="wrap">
@@ -333,9 +335,9 @@
     </section>
     <section class="contact" aria-labelledby="assessoria">
       <div>
-        <h2 id="assessoria">Quer conversar sobre seu cenário?</h2>
+        <h2 id="assessoria">Conheça a Quark</h2>
       </div>
-      <a class="button" href="https://quark-investimentos.rogermaruxo.chatgpt.site/falar-com-um-assessor/" target="_blank" rel="noopener noreferrer">Falar com um assessor</a>
+      <a class="button" href="https://quark-investimentos.rogermaruxo.chatgpt.site/">Abrir site da Quark</a>
     </section>
     <aside class="projection-notes" aria-label="Premissas da projeção">
       <div id="reference-notes">
@@ -352,6 +354,9 @@
     </aside>
   </main>
   <footer class="footer wrap">
+    <div class="footer-brand">
+      <img src="https://quark-investimentos.rogermaruxo.chatgpt.site/assets/assinatura.png" alt="Quark Investimentos e Safra Invest" width="1000" height="194">
+    </div>
     <p>Quark Investimentos AI Ltda. · Assessoria credenciada à Safra Corretora de Valores e Câmbio Ltda.</p>
     <nav aria-label="Links institucionais">
       <a href="https://quark-investimentos.rogermaruxo.chatgpt.site/privacidade/" target="_blank" rel="noopener noreferrer">Privacidade<span class="sr-only"> (abre em nova aba)</span></a>
