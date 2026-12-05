@@ -245,25 +245,25 @@
             </div>
           </section>
           <div class="scenario">
-            <form id="parameters" class="parameters" data-mode="reference" autocomplete="off" aria-labelledby="parametros">
+            <form id="parameters" class="parameters" data-mode="cdb" autocomplete="off" aria-labelledby="parametros">
               <h2 id="parametros">Seu cenário</h2>
               <div class="fields">
                 <div class="field">
                   <label for="initial">Valor inicial</label>
-                  <div class="field-box"><span aria-hidden="true">R$</span><input id="initial" name="initial" inputmode="decimal" value="300.000" maxlength="19" required aria-describedby="initial-error"><span class="field-lock" aria-hidden="true"></span></div>
+                  <div class="field-box"><span aria-hidden="true">R$</span><input id="initial" name="initial" inputmode="decimal" value="300.000" maxlength="19" readonly required aria-describedby="initial-error"><span class="field-lock" aria-hidden="true"></span></div>
                   <small id="initial-error" class="field-error" hidden>Informe de R$ 0 a R$ 100 milhões.</small>
                 </div>
                 <div class="field">
                   <label for="contribution">Aporte mensal</label>
-                  <div class="field-box"><span aria-hidden="true">R$</span><input id="contribution" name="contribution" inputmode="decimal" value="2.000" maxlength="19" required aria-describedby="contribution-error"><span class="field-lock" aria-hidden="true"></span></div>
+                  <div class="field-box"><span aria-hidden="true">R$</span><input id="contribution" name="contribution" inputmode="decimal" value="0" maxlength="19" readonly required aria-describedby="contribution-error"><span class="field-lock" aria-hidden="true"></span></div>
                   <small id="contribution-error" class="field-error" hidden>Informe de R$ 0 a R$ 10 milhões.</small>
                 </div>
                 <div class="field">
                   <label for="term">Prazo</label>
                   <div class="field-box">
-                    <input id="term" name="term" type="number" inputmode="numeric" min="1" max="40" step="1" value="10" required aria-describedby="term-unit term-error">
-                    <span id="term-unit">anos</span>
-                    <div class="field-stepper" id="term-stepper" role="group" aria-label="Ajustar prazo">
+                    <input id="term" name="term" type="number" inputmode="numeric" min="1" max="40" step="1" value="12" readonly required aria-describedby="term-unit term-error">
+                    <span id="term-unit">meses</span>
+                    <div class="field-stepper" id="term-stepper" role="group" aria-label="Ajustar prazo" hidden>
                       <button type="button" data-increment="1" aria-label="Aumentar prazo" aria-controls="term"></button>
                       <button type="button" data-increment="-1" aria-label="Diminuir prazo" aria-controls="term"></button>
                     </div>
@@ -272,25 +272,25 @@
                   <small id="term-error" class="field-error" hidden>Informe de 1 a 40 anos.</small>
                 </div>
                 <div class="field">
-                  <label for="rate" id="rate-label">Taxa de referência</label>
-                  <div class="field-box"><input id="rate" name="rate" value="–" readonly aria-describedby="rate-hint"><span class="field-lock" aria-hidden="true"></span></div>
+                  <label for="rate" id="rate-label">Taxa do produto</label>
+                  <div class="field-box"><input id="rate" name="rate" value="110% do CDI" readonly aria-describedby="rate-hint"><span class="field-lock" aria-hidden="true"></span></div>
                   <small id="rate-hint" class="field-hint">Consultando o CDI…</small>
                 </div>
               </div>
               <div class="presets period-picker" aria-label="Período da simulação" role="group">
                 <button type="button" data-months="6" data-modes="fund" aria-pressed="false" hidden>6 meses</button>
-                <button type="button" data-months="12" data-modes="reference cdb fund" aria-pressed="false">1 ano</button>
+                <button type="button" data-months="12" data-modes="reference cdb fund" aria-pressed="true">1 ano</button>
                 <button type="button" data-months="24" data-modes="fund" aria-pressed="false" hidden>2 anos</button>
-                <button type="button" data-months="36" data-modes="reference" aria-pressed="false">3 anos</button>
-                <button type="button" data-months="60" data-modes="reference" aria-pressed="false">5 anos</button>
-                <button type="button" data-months="120" data-modes="reference" aria-pressed="true">10 anos</button>
-                <button type="button" data-months="240" data-modes="reference" aria-pressed="false">20 anos</button>
-                <button type="button" data-months="360" data-modes="reference" aria-pressed="false">30 anos</button>
+                <button type="button" data-months="36" data-modes="reference" aria-pressed="false" hidden>3 anos</button>
+                <button type="button" data-months="60" data-modes="reference" aria-pressed="false" hidden>5 anos</button>
+                <button type="button" data-months="120" data-modes="reference" aria-pressed="false" hidden>10 anos</button>
+                <button type="button" data-months="240" data-modes="reference" aria-pressed="false" hidden>20 anos</button>
+                <button type="button" data-months="360" data-modes="reference" aria-pressed="false" hidden>30 anos</button>
               </div>
               <div class="presets product-picker" role="group" aria-label="Tipo de simulação">
-                <button type="button" data-product="reference" aria-pressed="true">Simulação geral</button>
-                <button type="button" data-product="cdb" aria-pressed="false">CDB Safra</button>
+                <button type="button" data-product="cdb" aria-pressed="true">CDB Safra</button>
                 <button type="button" data-product="fund" aria-pressed="false">Fundo de IA</button>
+                <button type="button" data-product="reference" aria-pressed="false">Simulação geral</button>
               </div>
             </form>
           </div>
@@ -321,10 +321,10 @@
             <p id="result-status" class="sr-only" role="status"></p>
             <noscript><p>Ative o JavaScript para usar o simulador.</p></noscript>
             <details class="projection-data">
-              <summary>Ver valores por ano</summary>
-              <div class="table-scroll" tabindex="0" aria-label="Valores da simulação por ano">
-                <table aria-label="Evolução anual do investimento">
-                  <thead><tr><th id="period-heading" scope="col">Ano</th><th scope="col">Aportado</th><th scope="col">Saldo</th></tr></thead>
+              <summary>Ver valores por mês</summary>
+              <div class="table-scroll" tabindex="0" aria-label="Valores da simulação por mês">
+                <table aria-label="Evolução mensal do investimento">
+                  <thead><tr><th id="period-heading" scope="col">Mês</th><th scope="col">Aportado</th><th scope="col">Saldo</th></tr></thead>
                   <tbody id="period-results"></tbody>
                 </table>
               </div>
@@ -340,10 +340,10 @@
       <a class="button" href="https://quark-investimentos.rogermaruxo.chatgpt.site/">Abrir site da Quark</a>
     </section>
     <aside class="projection-notes" aria-label="Premissas da projeção">
-      <div id="reference-notes">
+      <div id="reference-notes" hidden>
         <p class="notice">Projeção ilustrativa com o <a href="https://www3.bcb.gov.br/sgspub/consultarvalores/consultarValoresSeries.do?method=consultarSeries&amp;series=4389" target="_blank" rel="noopener noreferrer" data-cdi-source>CDI do Banco Central</a> mantido constante no período. Valores brutos, sem impostos, custos ou inflação.</p>
       </div>
-      <div id="cdb-notes" hidden>
+      <div id="cdb-notes">
         <p class="notice">Aplicação única de R$ 300 mil, com resgate no vencimento. Campanha para novos clientes elegíveis. <a href="https://www.safra.com.br/lp/cdb-novas-contas.htm" target="_blank" rel="noopener noreferrer">Condições do Safra</a>.</p>
         <p class="notice">Simulação antes de impostos, com CDI constante. <a href="https://www3.bcb.gov.br/sgspub/consultarvalores/consultarValoresSeries.do?method=consultarSeries&amp;series=4389" target="_blank" rel="noopener noreferrer" data-cdi-source>CDI do Banco Central</a>. Confirme a vigência com a Quark.</p>
       </div>
@@ -404,8 +404,8 @@
     cdb: {initial:300_000, contribution:0},
     fund: {initial:300_000, contribution:2_000}
   };
-  let selectedProduct = 'reference';
-  let referenceYears = termInput.valueAsNumber;
+  let selectedProduct = form.dataset.mode;
+  let referenceYears = 10;
   let fundMonths = 12;
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const projectionMotionDuration = 340;
