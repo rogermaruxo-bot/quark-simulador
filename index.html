@@ -70,6 +70,7 @@
   .simulator { display: grid; grid-template-columns: minmax(16rem, .35fr) minmax(0, .65fr); align-items: start; column-gap: clamp(2.5rem, 5.35vw, 5.85rem); padding-top: clamp(1.4rem, 3.4vw, 3.45rem); }
   .scenario { min-width: 0; margin-top: clamp(2.25rem, 5vh, 3.3rem); }
   .scenario-column, .projection-column { min-width: 0; }
+  .scenario-column { background: url('https://quark-investimentos.rogermaruxo.chatgpt.site/assets/brand/selo-safra.svg') right -.35rem top -.3rem / clamp(9.5rem, 62%, 20rem) auto no-repeat; }
   .results { min-width: 0; margin-top: clamp(1.45rem, 3.4vh, 2.4rem); container: results / inline-size; }
   .parameters { container: scenario / inline-size; }
   .parameters h2 { font-size: clamp(1.35rem, 1.9vw, 1.75rem); font-weight: 400; letter-spacing: -.03em; line-height: 1.2; margin-bottom: 1.75rem; }
@@ -114,9 +115,7 @@
   .product-picker { margin-top: 1.55rem; }
 
   .result-summary { display: flex; flex-direction: column; justify-content: center; container-type: inline-size; min-width: 0; padding: clamp(1.5rem, 2.55vw, 2.6rem); color: var(--paper); background: linear-gradient(112deg, rgb(70 20 28 / 92%) 0%, rgb(65 21 28 / 92%) 60%, rgb(102 31 42 / 92%) 100%); border-radius: .875rem; }
-  .result-content { position: relative; isolation: isolate; display: grid; align-items: center; gap: 1.25rem clamp(1.25rem, 4cqi, 2.5rem); }
-  .result-balance, .breakdown { position: relative; z-index: 1; }
-  .safra-stamp { position: absolute; inset: -.5rem -.25rem auto auto; width: clamp(4.75rem, 23cqi, 7rem); height: auto; opacity: .72; filter: brightness(0) invert(1); pointer-events: none; }
+  .result-content { display: grid; align-items: center; gap: 1.25rem clamp(1.25rem, 4cqi, 2.5rem); }
   .result-balance { min-width: 0; }
   .results-title { color: var(--paper); }
   .result-amount { margin-top: .43rem; font-size: clamp(2.05rem, min(3.95vw, 7.3cqi), 4.15rem); line-height: 1.08; font-weight: 400; letter-spacing: -.0475em; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
@@ -128,10 +127,6 @@
   @container (min-width: 29rem) {
     .result-content { grid-template-columns: minmax(0, 1fr) minmax(0, .57fr); }
     .breakdown { grid-template-columns: minmax(0, 1fr); }
-  }
-  @container (min-width: 39.5rem) {
-    .result-content { grid-template-columns: minmax(0, 1fr) minmax(0, .57fr) auto; column-gap: clamp(1rem, 3cqi, 1.65rem); }
-    .safra-stamp { position: static; width: clamp(5.5rem, 14cqi, 7rem); opacity: 1; }
   }
   .projection { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; column-gap: .85rem; }
   .projection figcaption { font-size: clamp(1.0625rem, 2.9cqi, 1.25rem); font-weight: 400; letter-spacing: -.018em; }
@@ -309,7 +304,6 @@
                 <div><dt>Total aportado</dt><dd id="invested">–</dd></div>
                 <div><dt id="gain-label">Rendimento estimado</dt><dd id="earnings">–</dd></div>
               </dl>
-              <img class="safra-stamp" src="https://quark-investimentos.rogermaruxo.chatgpt.site/assets/brand/selo-safra.svg" alt="" width="388" height="388">
             </div>
           </div>
           <div class="results" role="region" aria-label="Detalhes da projeção">
