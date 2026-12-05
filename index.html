@@ -250,12 +250,12 @@
               <div class="fields">
                 <div class="field">
                   <label for="initial">Valor inicial</label>
-                  <div class="field-box"><span aria-hidden="true">R$</span><input id="initial" name="initial" inputmode="decimal" value="300.000" maxlength="19" readonly required aria-describedby="initial-error"><span class="field-lock" aria-hidden="true"></span></div>
+                  <div class="field-box"><span aria-hidden="true">R$</span><input id="initial" name="initial" inputmode="decimal" value="300.000" maxlength="19" required aria-describedby="initial-error"><span class="field-lock" aria-hidden="true"></span></div>
                   <small id="initial-error" class="field-error" hidden>Informe de R$ 0 a R$ 100 milhões.</small>
                 </div>
                 <div class="field">
                   <label for="contribution">Aporte mensal</label>
-                  <div class="field-box"><span aria-hidden="true">R$</span><input id="contribution" name="contribution" inputmode="decimal" value="0" maxlength="19" readonly required aria-describedby="contribution-error"><span class="field-lock" aria-hidden="true"></span></div>
+                  <div class="field-box"><span aria-hidden="true">R$</span><input id="contribution" name="contribution" inputmode="decimal" value="0" maxlength="19" required aria-describedby="contribution-error"><span class="field-lock" aria-hidden="true"></span></div>
                   <small id="contribution-error" class="field-error" hidden>Informe de R$ 0 a R$ 10 milhões.</small>
                 </div>
                 <div class="field">
@@ -302,6 +302,7 @@
                 <h2 class="eyebrow results-title" id="result-heading">SALDO BRUTO PROJETADO</h2>
                 <p class="result-amount" id="balance">–</p>
                 <p class="result-horizon" id="horizon">Consultando o CDI…</p>
+                <p class="result-horizon" id="cdb-illustrative-note" hidden>Valores fora das condições da campanha.</p>
               </div>
               <dl class="breakdown">
                 <div><dt>Total aportado</dt><dd id="invested">–</dd></div>
@@ -341,7 +342,8 @@
     </section>
     <aside class="projection-notes" aria-label="Premissas da projeção">
       <div id="reference-notes" hidden>
-        <p class="notice">Projeção ilustrativa com o <a href="https://www3.bcb.gov.br/sgspub/consultarvalores/consultarValoresSeries.do?method=consultarSeries&amp;series=4389" target="_blank" rel="noopener noreferrer" data-cdi-source>CDI do Banco Central</a> mantido constante no período. Valores brutos, sem impostos, custos ou inflação.</p>
+        <p class="notice">Projeção ilustrativa com o <a href="https://www3.bcb.gov.br/sgspub/consultarvalores/consultarValoresSeries.do?method=consultarSeries&amp;series=4389" target="_blank" rel="noopener noreferrer" data-cdi-source>CDI do Banco Central</a> mantido constante no período.</p>
+        <p class="notice">Valores brutos, sem impostos, custos ou inflação.</p>
       </div>
       <div id="cdb-notes">
         <p class="notice">Aplicação única de R$ 300 mil, com resgate no vencimento. Campanha para novos clientes elegíveis. <a href="https://www.safra.com.br/lp/cdb-novas-contas.htm" target="_blank" rel="noopener noreferrer">Condições do Safra</a>.</p>
@@ -399,9 +401,10 @@
   ];
   const historyLastMonth = Date.UTC(2026, 10, 1);
   const monthFormat = new Intl.DateTimeFormat('pt-BR', {month:'short', year:'2-digit', timeZone:'UTC'});
+  const cdbOfferAmounts = {initial:300_000, contribution:0};
   const amountsByMode = {
     reference: {initial:300_000, contribution:2_000},
-    cdb: {initial:300_000, contribution:0},
+    cdb: cdbOfferAmounts,
     fund: {initial:300_000, contribution:2_000}
   };
   let selectedProduct = form.dataset.mode;
@@ -560,7 +563,7 @@
     return monthFormat.format(month).replace(/\.? de /g, '/');
   }
 
-  function render({ initial, contribution }, monthlyRates) {
+  function render({ initial, contribution }, monthlyRates, illustrativeCdb) {
     const months = monthlyRates.length;
     const historical = selectedProduct === 'fund';
     const annual = selectedProduct === 'reference';
@@ -587,7 +590,8 @@
       }
       return row;
     }));
-    const description = (historical ? 'Saldo na simulação histórica ' : 'Saldo bruto projetado ') + period + ': ' + money.format(balance) + '.';
+    const heading = historical ? 'Saldo na simulação histórica' : illustrativeCdb ? 'Saldo bruto ilustrativo' : 'Saldo bruto projetado';
+    const description = heading + ' ' + period + ': ' + money.format(balance) + '.';
     chart.setAttribute('aria-label', description + ' Gráfico do saldo e do total aportado.');
     updateChart(previousProjection);
     announcement = setTimeout(() => {
@@ -620,8 +624,8 @@
     const amounts = { ...amountsByMode[selectedProduct] };
     let acceptable = !termError;
     for (const field of fields) {
-      const value = campaign ? amounts[field.key] : readField(field);
-      const okay = campaign || valid(field, value);
+      const value = readField(field);
+      const okay = valid(field, value);
       field.input.setAttribute('aria-invalid', String(!okay));
       field.error.hidden = okay;
       amounts[field.key] = value;
@@ -635,6 +639,12 @@
       const fundReturn = (historicRates.reduce((factor, rate) => factor * (1 + rate), 1) - 1) * 100;
       form.elements.rate.value = decimal.format(fundReturn) + '%';
     }
+    const illustrativeCdb = campaign && (amounts.initial !== cdbOfferAmounts.initial || amounts.contribution !== cdbOfferAmounts.contribution);
+    if (campaign && acceptable) {
+      document.getElementById('rate-label').textContent = illustrativeCdb ? 'Taxa usada na simulação' : 'Taxa do produto';
+      document.getElementById('result-heading').textContent = illustrativeCdb ? 'SALDO BRUTO ILUSTRATIVO' : 'SALDO BRUTO PROJETADO';
+      document.getElementById('cdb-illustrative-note').hidden = !illustrativeCdb;
+    }
     if (!historical && !cdi) {
       clearProjection(cdiStatus());
       return;
@@ -646,7 +656,7 @@
     if (reference) referenceYears = years;
     amountsByMode[selectedProduct] = amounts;
     const monthlyRates = historical ? historicRates : Array(months).fill(reference ? cdi.referenceMonthlyRate : cdi.cdbMonthlyRate);
-    render(amounts, monthlyRates);
+    render(amounts, monthlyRates, illustrativeCdb);
   }
 
   function selectProduct(product) {
@@ -654,13 +664,12 @@
     form.dataset.mode = product;
     const historical = product === 'fund';
     const reference = product === 'reference';
-    const campaign = product === 'cdb';
+    document.getElementById('cdb-illustrative-note').hidden = true;
     for (const button of productButtons) {
       button.setAttribute('aria-pressed', String(button.dataset.product === product));
       document.getElementById(button.dataset.product + '-notes').hidden = button.dataset.product !== product;
     }
     for (const field of fields) {
-      field.input.readOnly = campaign;
       field.input.value = decimal.format(amountsByMode[product][field.key]);
       field.error.textContent = historical ? field.fundError : field.referenceError;
     }
