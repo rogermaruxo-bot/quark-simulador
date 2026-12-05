@@ -133,7 +133,9 @@
   .chart-key span { white-space: nowrap; }
   .legend-line { display: inline-block; width: .85rem; margin-right: .4rem; translate: 0 -.2em; border-top: 2px solid var(--wine); }
   .legend-contributed { border-color: #856c65; border-top-style: dashed; }
-  #chart { background: url('https://quark-investimentos.rogermaruxo.chatgpt.site/assets/brand/selo-safra.svg') 55% center / clamp(9rem, 45%, 23rem) auto no-repeat; grid-column: 1 / -1; display: block; width: 100%; height: clamp(13.5rem, 40vw, 19rem); margin-top: clamp(1rem, 2.65cqi, 1.45rem); }
+  .chart-plot { position: relative; grid-column: 1 / -1; display: block; width: 100%; height: clamp(13.5rem, 40vw, 19rem); margin-top: clamp(1rem, 2.65cqi, 1.45rem); }
+  .chart-plot::before { content: ''; position: absolute; inset: 0; background: url('https://quark-investimentos.rogermaruxo.chatgpt.site/assets/brand/selo-safra.svg') 55% center / clamp(9rem, 45%, 23rem) auto no-repeat; opacity: .9; pointer-events: none; }
+  #chart { position: relative; display: block; width: 100%; height: 100%; }
   .projection-data { min-width: 0; margin-top: 1.15rem; }
   .projection-data summary { color: var(--wine); width: fit-content; padding-block: .48rem; font-size: .875rem; font-weight: 600; }
   .table-scroll { margin: .15rem 0 .65rem; max-height: 14rem; overflow: auto; border: 1px solid var(--rule); border-radius: .3rem; }
@@ -208,12 +210,12 @@
     .fields { grid-template-columns: repeat(2, minmax(0,1fr)); gap: clamp(1.35rem, 3.1vh, 1.8rem) clamp(1.15rem, 2.55vw, 2.1rem); }
     .result-summary { padding-block: clamp(1.05rem, 2.5vh, 2.15rem); }
     .result-amount:not(.compact) { font-size: clamp(2rem, min(3.95vw, 6.25vh, 7.3cqi), 4.15rem); }
-    #chart { height: clamp(16rem, 43vh, 28rem); }
+    .chart-plot { height: clamp(16rem, 43vh, 28rem); }
   }
   @container results (max-width: 27rem) {
     .projection { grid-template-columns: 1fr; row-gap: .45rem; }
     .chart-key { justify-content: flex-start; }
-    #chart { margin-top: .7rem; }
+    .chart-plot { margin-top: .7rem; }
   }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
@@ -269,8 +271,8 @@
                 </div>
                 <div class="field">
                   <label for="rate" id="rate-label">Taxa de referência</label>
-                  <div class="field-box"><input id="rate" name="rate" value="13,65% a.a." readonly aria-describedby="rate-hint"><span class="field-lock" aria-hidden="true"></span></div>
-                  <small id="rate-hint" class="field-hint">CDI constante na simulação.</small>
+                  <div class="field-box"><input id="rate" name="rate" value="–" readonly aria-describedby="rate-hint"><span class="field-lock" aria-hidden="true"></span></div>
+                  <small id="rate-hint" class="field-hint">Consultando o CDI…</small>
                 </div>
               </div>
               <div class="presets period-picker" aria-label="Período da simulação" role="group">
@@ -297,7 +299,7 @@
               <div class="result-balance">
                 <h2 class="eyebrow results-title" id="result-heading">SALDO BRUTO PROJETADO</h2>
                 <p class="result-amount" id="balance">–</p>
-                <p class="result-horizon" id="horizon">ao fim de 10 anos</p>
+                <p class="result-horizon" id="horizon">Consultando o CDI…</p>
               </div>
               <dl class="breakdown">
                 <div><dt>Total aportado</dt><dd id="invested">–</dd></div>
@@ -309,7 +311,9 @@
             <figure class="projection" aria-labelledby="chart-title">
               <figcaption id="chart-title">Evolução do patrimônio</figcaption>
               <div class="chart-key" aria-hidden="true"><span><i class="legend-line"></i><span id="balance-legend">Saldo projetado</span></span><span><i class="legend-line legend-contributed"></i>Total aportado</span></div>
-              <canvas id="chart" role="img" aria-label="Gráfico da evolução do saldo projetado e do total aportado"></canvas>
+              <div class="chart-plot">
+                <canvas id="chart" role="img" aria-label="Gráfico da evolução do saldo projetado e do total aportado"></canvas>
+              </div>
             </figure>
             <p id="input-status" class="field-error" hidden>Os resultados exibem o último cenário válido. Revise os campos destacados.</p>
             <p id="result-status" class="sr-only" role="status"></p>
@@ -335,11 +339,11 @@
     </section>
     <aside class="projection-notes" aria-label="Premissas da projeção">
       <div id="reference-notes">
-        <p class="notice">Projeção ilustrativa com o <a href="https://www3.bcb.gov.br/sgspub/consultarvalores/consultarValoresSeries.do?method=consultarSeries&amp;series=4389" target="_blank" rel="noopener noreferrer">CDI de 03/12/2026</a> mantido constante no período. Valores brutos, sem impostos, custos ou inflação.</p>
+        <p class="notice">Projeção ilustrativa com o <a href="https://www3.bcb.gov.br/sgspub/consultarvalores/consultarValoresSeries.do?method=consultarSeries&amp;series=4389" target="_blank" rel="noopener noreferrer" data-cdi-source>CDI do Banco Central</a> mantido constante no período. Valores brutos, sem impostos, custos ou inflação.</p>
       </div>
       <div id="cdb-notes" hidden>
         <p class="notice">Aplicação única de R$ 300 mil, com resgate no vencimento. Campanha para novos clientes elegíveis. <a href="https://www.safra.com.br/lp/cdb-novas-contas.htm" target="_blank" rel="noopener noreferrer">Condições do Safra</a>.</p>
-        <p class="notice">Simulação antes de impostos, com CDI constante. <a href="https://www3.bcb.gov.br/sgspub/consultarvalores/consultarValoresSeries.do?method=consultarSeries&amp;series=4389" target="_blank" rel="noopener noreferrer">CDI de 03/12/2026</a>. Confirme a vigência com a Quark.</p>
+        <p class="notice">Simulação antes de impostos, com CDI constante. <a href="https://www3.bcb.gov.br/sgspub/consultarvalores/consultarValoresSeries.do?method=consultarSeries&amp;series=4389" target="_blank" rel="noopener noreferrer" data-cdi-source>CDI do Banco Central</a>. Confirme a vigência com a Quark.</p>
       </div>
       <div id="fund-notes" hidden>
         <p class="notice">Fundo Safra Inteligência Artificial. Aplicação inicial a partir de R$ 5 mil e movimentação mínima de R$ 1 mil. <a href="https://www.safra.com.br/investimentos/fundos-de-investimentos/safra-inteligencia-artificial.htm" target="_blank" rel="noopener noreferrer">Detalhes do fundo</a>.</p>
@@ -376,11 +380,13 @@
     { key:'initial', fundMin:5_000, max:100_000_000, referenceError:'Informe de R$ 0 a R$ 100 milhões.', fundError:'Informe de R$ 5 mil a R$ 100 milhões.' },
     { key:'contribution', fundMin:1_000, max:10_000_000, allowZero:true, referenceError:'Informe de R$ 0 a R$ 10 milhões.', fundError:'Informe R$ 0 ou de R$ 1 mil a R$ 10 milhões.' }
   ].map(field => ({ ...field, input:form.elements.namedItem(field.key), error:document.getElementById(field.key + '-error') }));
-  const cdi = 0.1365; // BCB SGS 4389, 03/12/2026.
-  const referenceMonthlyRate = Math.expm1(Math.log1p(cdi) / 12);
-  const cdbDailyRate = 1.1 * Math.expm1(Math.log1p(cdi) / 252);
-  const cdbMonthlyRate = Math.expm1(21 * Math.log1p(cdbDailyRate));
-  const cdbAnnualRate = Math.expm1(252 * Math.log1p(cdbDailyRate));
+  const cdiEndpoint = 'https://api.bcb.gov.br/dados/serie/bcdata.sgs.4389/dados/ultimos/1?formato=json';
+  const cdiStorageKey = 'quark-cdi-sgs-4389';
+  const dayMs = 24 * 60 * 60 * 1000;
+  const rateHint = document.getElementById('rate-hint');
+  const tableDetails = document.querySelector('.projection-data');
+  let cdi = readCachedCdi();
+  let cdiQueryFailed = false;
   // Monthly quota returns for fund 54.401.649/0001-43, Dec 2024 to Nov 2026.
   const fundMonthlyReturns = [
     .97, 1.13, -3.86, -6.85, 1.02, 10.01, 13.26, 4, 2.14, 13.96, 7.98, -2.27,
@@ -405,6 +411,89 @@
   let chartAnimation;
   let amountAnimation;
   let displayedAmounts;
+
+  function parseCdi(record) {
+    if (typeof record?.data !== 'string' || typeof record.valor !== 'string') return null;
+    const dateParts = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(record.data);
+    if (!dateParts || !/^\d+(\.\d+)?$/.test(record.valor)) return null;
+    const [, day, month, year] = dateParts;
+    const iso = year + '-' + month + '-' + day;
+    const timestamp = Date.parse(iso + 'T00:00:00Z');
+    const age = Date.now() - timestamp;
+    const annualRate = Number(record.valor) / 100;
+    if (!Number.isFinite(timestamp) || new Date(timestamp).toISOString().slice(0, 10) !== iso ||
+        age < -dayMs || age > 7 * dayMs || annualRate > 1) return null;
+    const logAnnualRate = Math.log1p(annualRate);
+    const cdbDailyRate = 1.1 * Math.expm1(logAnnualRate / 252);
+    return {
+      date: record.data, timestamp, annualRate,
+      referenceMonthlyRate: Math.expm1(logAnnualRate / 12),
+      cdbMonthlyRate: Math.expm1(21 * Math.log1p(cdbDailyRate)),
+      cdbAnnualRate: Math.expm1(252 * Math.log1p(cdbDailyRate))
+    };
+  }
+
+  function readCachedCdi() {
+    try {
+      return parseCdi(JSON.parse(localStorage.getItem(cdiStorageKey)));
+    } catch {
+      return null;
+    }
+  }
+
+  async function loadCdi() {
+    try {
+      const response = await fetch(cdiEndpoint, { credentials: 'omit', signal: AbortSignal.timeout(6500) });
+      if (!response.ok) throw new Error('Falha na consulta ao CDI.');
+      const records = await response.json();
+      const record = Array.isArray(records) ? records[0] : null;
+      const latest = parseCdi(record);
+      if (!latest || (cdi && latest.timestamp < cdi.timestamp)) throw new Error('Referência do CDI inválida.');
+      cdi = latest;
+      try {
+        localStorage.setItem(cdiStorageKey, JSON.stringify(record));
+      } catch {
+        // Calculations work when browser storage is unavailable.
+      }
+    } catch {
+      cdiQueryFailed = true;
+    }
+    if (selectedProduct === 'fund') return;
+    updateCdiField();
+    update();
+  }
+
+  function cdiStatus() {
+    return cdiQueryFailed ? 'CDI indisponível. Recarregue para tentar novamente.' : 'Consultando o CDI…';
+  }
+
+  function updateCdiField() {
+    const reference = selectedProduct === 'reference';
+    const source = cdi ? 'CDI de ' + cdi.date : 'CDI do Banco Central';
+    for (const link of document.querySelectorAll('[data-cdi-source]')) link.textContent = source;
+    form.elements.rate.value = reference ? (cdi ? decimal.format(cdi.annualRate * 100) + '% a.a.' : '–') : '110% do CDI';
+    if (!cdi) {
+      rateHint.textContent = cdiStatus();
+      return;
+    }
+    const date = cdiQueryFailed ? source + ' (última consulta salva)' : source;
+    rateHint.textContent = reference ? date + ', mantido constante.' : '≈ ' + decimal.format(cdi.cdbAnnualRate * 100) + '% a.a. · ' + date;
+  }
+
+  function clearProjection(message) {
+    cancelAnimationFrame(chartAnimation);
+    cancelAnimationFrame(amountAnimation);
+    projection = undefined;
+    displayedAmounts = undefined;
+    for (const output of [balanceOutput, investedOutput, earningsOutput]) output.textContent = '–';
+    gainLabel.textContent = 'Rendimento estimado';
+    document.getElementById('horizon').textContent = message;
+    document.getElementById('result-status').textContent = message;
+    chart.setAttribute('aria-label', message);
+    context?.clearRect(0, 0, chart.clientWidth, chart.clientHeight);
+    tableDetails.hidden = true;
+    document.getElementById('period-results').replaceChildren();
+  }
 
   function readField(field) {
     const value = field.input.value.trim().replace(/^R\$\s*/, '').replace(/^−/, '-');
@@ -483,6 +572,7 @@
     const period = historical ? historyMonth(1 - months) + ' a ' + historyMonth(0) : 'ao fim de ' + duration;
     updateAmounts(previousProjection?.at(-1), balance, invested);
     document.getElementById('horizon').textContent = period;
+    tableDetails.hidden = false;
     const tablePoints = annual ? projection.filter((point, index) => index % 12 === 0) : projection;
     document.getElementById('period-results').replaceChildren(...tablePoints.map((point, index) => {
       const row = document.createElement('tr');
@@ -532,16 +622,25 @@
       amounts[field.key] = value;
       acceptable = acceptable && okay;
     }
-    document.getElementById('input-status').hidden = acceptable;
+    const inputStatus = document.getElementById('input-status');
+    inputStatus.hidden = acceptable;
+    inputStatus.textContent = projection ? 'Os resultados exibem o último cenário válido. Revise os campos destacados.' : 'Revise os campos destacados.';
     const historicRates = historical ? fundMonthlyReturns.slice(-months).map(rate => rate / 100) : [];
     if (historical) {
       const fundReturn = (historicRates.reduce((factor, rate) => factor * (1 + rate), 1) - 1) * 100;
       form.elements.rate.value = decimal.format(fundReturn) + '%';
     }
-    if (!acceptable) return;
+    if (!historical && !cdi) {
+      clearProjection(cdiStatus());
+      return;
+    }
+    if (!acceptable) {
+      if (!projection) clearProjection('Revise os campos para simular.');
+      return;
+    }
     if (reference) referenceYears = years;
     amountsByMode[selectedProduct] = amounts;
-    const monthlyRates = historical ? historicRates : Array(months).fill(reference ? referenceMonthlyRate : cdbMonthlyRate);
+    const monthlyRates = historical ? historicRates : Array(months).fill(reference ? cdi.referenceMonthlyRate : cdi.cdbMonthlyRate);
     render(amounts, monthlyRates);
   }
 
@@ -565,8 +664,8 @@
     else document.getElementById('term-unit').textContent = 'meses';
     termStepper.hidden = !reference;
     document.getElementById('rate-label').textContent = historical ? 'Rentabilidade histórica' : reference ? 'Taxa de referência' : 'Taxa do produto';
-    document.getElementById('rate-hint').textContent = historical ? 'Variação da cota no período.' : reference ? 'CDI constante na simulação.' : '≈ ' + decimal.format(cdbAnnualRate * 100) + '% a.a. na simulação.';
-    if (!historical) form.elements.rate.value = reference ? decimal.format(cdi * 100) + '% a.a.' : '110% do CDI';
+    if (historical) rateHint.textContent = 'Variação da cota no período.';
+    else updateCdiField();
     document.getElementById('result-heading').textContent = historical ? 'SALDO NA SIMULAÇÃO HISTÓRICA' : 'SALDO BRUTO PROJETADO';
     document.getElementById('balance-legend').textContent = historical ? 'Saldo histórico simulado' : 'Saldo projetado';
     const unit = reference ? 'ano' : 'mês';
@@ -723,6 +822,7 @@
   new ResizeObserver(drawChart).observe(chart);
   document.fonts.ready.then(drawChart);
   selectProduct(selectedProduct);
+  loadCdi();
   </script>
 </body>
 </html>
