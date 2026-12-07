@@ -303,7 +303,6 @@
                 <h2 class="eyebrow results-title" id="result-heading">SALDO BRUTO ILUSTRATIVO</h2>
                 <p class="result-amount" id="balance">–</p>
                 <p class="result-horizon" id="horizon">Consultando o CDI…</p>
-                <p class="result-horizon" id="cdb-illustrative-note">Valores fora das condições da campanha.</p>
               </div>
               <dl class="breakdown">
                 <div><dt>Total aportado</dt><dd id="invested">–</dd></div>
@@ -582,7 +581,7 @@
     const duration = annual ? years + (years === 1 ? ' ano' : ' anos') : '12 meses';
     const period = historical ? historyMonth(1 - months) + ' a ' + historyMonth(0) : 'ao fim de ' + duration;
     updateAmounts(previousProjection?.at(-1), balance, invested);
-    document.getElementById('horizon').textContent = period;
+    document.getElementById('horizon').textContent = illustrativeCdb ? '12 meses (fora da campanha)' : period;
     tableDetails.hidden = false;
     const tablePoints = annual ? projection.filter((point, index) => index % 12 === 0) : projection;
     document.getElementById('period-results').replaceChildren(...tablePoints.map((point, index) => {
@@ -646,7 +645,6 @@
     if (campaign && acceptable) {
       document.getElementById('rate-label').textContent = illustrativeCdb ? 'Taxa simulada' : 'Taxa do produto';
       document.getElementById('result-heading').textContent = illustrativeCdb ? 'SALDO BRUTO ILUSTRATIVO' : 'SALDO BRUTO PROJETADO';
-      document.getElementById('cdb-illustrative-note').hidden = !illustrativeCdb;
     }
     if (!historical && !cdi) {
       clearProjection(cdiStatus());
@@ -667,7 +665,6 @@
     form.dataset.mode = product;
     const historical = product === 'fund';
     const reference = product === 'reference';
-    document.getElementById('cdb-illustrative-note').hidden = true;
     for (const button of productButtons) {
       button.setAttribute('aria-pressed', String(button.dataset.product === product));
       document.getElementById(button.dataset.product + '-notes').hidden = button.dataset.product !== product;
