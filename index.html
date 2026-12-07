@@ -97,6 +97,7 @@
   .field-stepper button[data-increment='-1']::before { transform: translateY(-.1rem) rotate(225deg); }
   .field-hint, .field-error { display: block; margin-top: .36rem; font-size: .8125rem; }
   .field-hint { margin-top: .5rem; color: var(--muted); }
+  #rate-hint { white-space: nowrap; }
   .field-error { color: #8a293b; }
   .presets { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.45rem; }
   .presets button { min-height: 2.1rem; padding: .22rem .72rem; border: 1px solid var(--rule); border-radius: 1.5rem; background: transparent; font-size: .875rem; }
@@ -272,9 +273,9 @@
                   <small id="term-error" class="field-error" hidden>Informe de 1 a 40 anos.</small>
                 </div>
                 <div class="field">
-                  <label for="rate" id="rate-label">Taxa usada na simulação</label>
+                  <label for="rate" id="rate-label">Taxa simulada</label>
                   <div class="field-box"><input id="rate" name="rate" value="110% do CDI" readonly aria-describedby="rate-hint"><span class="field-lock" aria-hidden="true"></span></div>
-                  <small id="rate-hint" class="field-hint">Consultando o CDI…</small>
+                  <small id="rate-hint" class="field-hint">Consultando CDI…</small>
                 </div>
               </div>
               <div class="presets period-picker" aria-label="Período da simulação" role="group">
@@ -479,14 +480,15 @@
   function updateCdiField() {
     const reference = selectedProduct === 'reference';
     const source = cdi ? 'CDI de ' + cdi.date : 'CDI do Banco Central';
-    for (const link of document.querySelectorAll('[data-cdi-source]')) link.textContent = source;
+    const sourceLabel = cdi && cdiQueryFailed ? source + ' (dado salvo)' : source;
+    for (const link of document.querySelectorAll('[data-cdi-source]')) link.textContent = sourceLabel;
     form.elements.rate.value = reference ? (cdi ? decimal.format(cdi.annualRate * 100) + '% a.a.' : '–') : '110% do CDI';
     if (!cdi) {
-      rateHint.textContent = cdiStatus();
+      rateHint.textContent = cdiQueryFailed ? 'CDI indisponível' : 'Consultando CDI…';
       return;
     }
-    const date = cdiQueryFailed ? source + ' (última consulta salva)' : source;
-    rateHint.textContent = reference ? date + ', mantido constante.' : '≈ ' + decimal.format(cdi.cdbAnnualRate * 100) + '% a.a. · ' + date;
+    const estimate = '≈ ' + decimal.format(cdi.cdbAnnualRate * 100) + '% a.a.';
+    rateHint.textContent = cdiQueryFailed ? 'CDI salvo' : reference ? source : estimate;
   }
 
   function clearProjection(message) {
@@ -642,7 +644,7 @@
     }
     const illustrativeCdb = campaign && (amounts.initial !== cdbOfferAmounts.initial || amounts.contribution !== cdbOfferAmounts.contribution);
     if (campaign && acceptable) {
-      document.getElementById('rate-label').textContent = illustrativeCdb ? 'Taxa usada na simulação' : 'Taxa do produto';
+      document.getElementById('rate-label').textContent = illustrativeCdb ? 'Taxa simulada' : 'Taxa do produto';
       document.getElementById('result-heading').textContent = illustrativeCdb ? 'SALDO BRUTO ILUSTRATIVO' : 'SALDO BRUTO PROJETADO';
       document.getElementById('cdb-illustrative-note').hidden = !illustrativeCdb;
     }
@@ -678,8 +680,8 @@
     if (reference) termInput.value = referenceYears;
     else document.getElementById('term-unit').textContent = 'meses';
     termStepper.hidden = !reference;
-    document.getElementById('rate-label').textContent = historical ? 'Rentabilidade histórica' : reference ? 'Taxa de referência' : 'Taxa do produto';
-    if (historical) rateHint.textContent = 'Variação da cota no período.';
+    document.getElementById('rate-label').textContent = historical ? 'Retorno histórico' : reference ? 'Taxa de referência' : 'Taxa do produto';
+    if (historical) rateHint.textContent = 'Variação no período.';
     else updateCdiField();
     document.getElementById('result-heading').textContent = historical ? 'SALDO NA SIMULAÇÃO HISTÓRICA' : 'SALDO BRUTO PROJETADO';
     document.getElementById('balance-legend').textContent = historical ? 'Saldo histórico simulado' : 'Saldo projetado';
